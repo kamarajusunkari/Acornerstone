@@ -1,164 +1,169 @@
 'use client';
 
 import React from 'react';
+import { ShieldCheck, Layers, Wrench } from 'lucide-react';
 
-interface BrandLogoItem {
+interface BrandEntry {
   name: string;
   category: string;
-  renderLogo: () => React.ReactNode;
+  logo: string;
+  tileBg?: string;
 }
 
-const BRAND_LOGOS: BrandLogoItem[] = [
+const MATERIALS_AND_CHEMICALS: BrandEntry[] = [
   {
     name: 'CenturyPly',
-    category: 'BWP Marine Plywood',
-    renderLogo: () => (
-      <svg viewBox="0 0 180 42" className="h-7 w-auto" aria-label="CenturyPly">
-        <rect x="2" y="6" width="28" height="28" rx="6" fill="#C4161C" />
-        <path d="M22 14.5a7 7 0 1 0 0 11" fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
-        <text x="38" y="25" fill="#171717" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="15" letterSpacing="-0.3">
-          CENTURY<tspan fill="#C4161C">PLY</tspan>
-        </text>
-      </svg>
-    ),
-  },
-  {
-    name: 'Greenply',
-    category: 'IS:710 Waterproof Ply',
-    renderLogo: () => (
-      <svg viewBox="0 0 170 42" className="h-7 w-auto" aria-label="Greenply">
-        <rect x="2" y="6" width="28" height="28" rx="6" fill="#1E7F43" />
-        <path d="M10 21c4-7 11-7 13-1-2 6-9 6-13 1z" fill="#FFFFFF" />
-        <text x="38" y="25" fill="#171717" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="15" letterSpacing="-0.2">
-          GREEN<tspan fill="#1E7F43">PLY</tspan>
-        </text>
-      </svg>
-    ),
-  },
-  {
-    name: 'Hettich',
-    category: 'German Fittings',
-    renderLogo: () => (
-      <svg viewBox="0 0 155 42" className="h-7 w-auto" aria-label="Hettich">
-        <rect x="2" y="7" width="26" height="26" rx="4" fill="#171717" />
-        <path d="M9 13v14M21 13v14M9 20h12" stroke="#D4AF37" strokeWidth="2.6" strokeLinecap="round" />
-        <text x="36" y="25" fill="#171717" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="16" letterSpacing="0.4">
-          Hettich
-        </text>
-      </svg>
-    ),
-  },
-  {
-    name: 'Blum',
-    category: 'Soft-Close Hinges',
-    renderLogo: () => (
-      <svg viewBox="0 0 140 42" className="h-7 w-auto" aria-label="Blum">
-        <rect x="2" y="7" width="32" height="26" rx="5" fill="#E36C19" />
-        <text x="8" y="25" fill="#FFFFFF" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="12">
-          b
-        </text>
-        <text x="42" y="26" fill="#171717" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="18" letterSpacing="-0.4">
-          blum
-        </text>
-      </svg>
-    ),
+    category: 'IS:710 BWP Marine Plywood',
+    logo: '/images/brands/centuryply.png',
   },
   {
     name: 'Saint-Gobain',
-    category: 'Gyproc Ceilings',
-    renderLogo: () => (
-      <svg viewBox="0 0 190 42" className="h-7 w-auto" aria-label="Saint-Gobain">
-        <path d="M4 29h26L23 13l-6 9-5-5-8 12z" fill="#0066B2" />
-        <path d="M4 32h26" stroke="#E1251B" strokeWidth="2.5" strokeLinecap="round" />
-        <text x="38" y="25" fill="#171717" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="14">
-          SAINT-<tspan fill="#0066B2">GOBAIN</tspan>
-        </text>
-      </svg>
-    ),
+    category: 'Gyproc Ceilings & Glass',
+    logo: '/images/brands/saint-gobain.png',
   },
   {
     name: 'Asian Paints',
-    category: 'Damp-Guard Emulsions',
-    renderLogo: () => (
-      <svg viewBox="0 0 180 42" className="h-7 w-auto" aria-label="Asian Paints">
-        <circle cx="16" cy="20" r="12" fill="#D9381E" />
-        <path d="M11 20c0-3 2.5-5.5 5-5.5 3.5 0 5.5 2.5 5.5 5.5-2.5-1.5-6.5-1.5-10.5 0z" fill="#F9B233" />
-        <text x="36" y="25" fill="#171717" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="14">
-          asian<tspan fill="#D9381E">paints</tspan>
-        </text>
-      </svg>
-    ),
+    category: 'Damp-Guard & Luxury Finishes',
+    logo: '/images/brands/asian-paints.jpg',
   },
   {
-    name: 'Dr. Fixit',
-    category: 'Waterproofing Shield',
-    renderLogo: () => (
-      <svg viewBox="0 0 165 42" className="h-7 w-auto" aria-label="Dr. Fixit">
-        <rect x="2" y="7" width="28" height="26" rx="6" fill="#B84B1D" />
-        <path d="M16 12c3.5 4.5 5.5 7 5.5 10a5.5 5.5 0 1 1-11 0c0-3 2-5.5 5.5-10z" fill="#FDE68A" />
-        <text x="38" y="25" fill="#171717" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="15">
-          Dr. <tspan fill="#B84B1D">Fixit</tspan>
-        </text>
-      </svg>
-    ),
+    name: 'Pidilite (Dr. Fixit)',
+    category: 'Dr. Fixit Waterproofing Systems',
+    logo: '/images/brands/pidilite.svg',
   },
   {
     name: 'Fosroc',
-    category: 'Structural Chemicals',
-    renderLogo: () => (
-      <svg viewBox="0 0 155 42" className="h-7 w-auto" aria-label="Fosroc">
-        <polygon points="16,6 29,20 16,34 3,20" fill="#F47721" />
-        <polygon points="16,13 22,20 16,27 10,20" fill="#FFFFFF" />
-        <text x="37" y="25" fill="#171717" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="16" letterSpacing="0.8">
-          FOSROC
-        </text>
-      </svg>
-    ),
+    category: 'Structural Construction Chemicals',
+    logo: '/images/brands/fosroc.jpg',
   },
   {
-    name: 'MYK Arment',
-    category: 'Epoxy Grouts & Tile Fix',
-    renderLogo: () => (
-      <svg viewBox="0 0 185 42" className="h-7 w-auto" aria-label="MYK Arment">
-        <rect x="2" y="7" width="28" height="26" rx="6" fill="#0F766E" />
-        <path d="M9 26V15l7 6 7-6v11" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="38" y="25" fill="#171717" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="14.5">
-          MYK <tspan fill="#0F766E">ARMENT</tspan>
-        </text>
-      </svg>
-    ),
-  },
-  {
-    name: 'Häfele',
-    category: 'Architectural Hardware',
-    renderLogo: () => (
-      <svg viewBox="0 0 155 42" className="h-7 w-auto" aria-label="Hafele">
-        <rect x="2" y="7" width="26" height="26" rx="4" fill="#991B1B" />
-        <path d="M10 13v14M20 13v14M10 20h10" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" />
-        <text x="36" y="25" fill="#171717" fontFamily="Sora, sans-serif" fontWeight="700" fontSize="15.5" letterSpacing="0.5">
-          HÄFELE
-        </text>
-      </svg>
-    ),
+    name: 'Sika',
+    category: 'Industrial Sealants & Membranes',
+    logo: '/images/brands/sika.svg',
   },
 ];
 
+const HARDWARE_AND_BATHWARE: BrandEntry[] = [
+  {
+    name: 'Hettich',
+    category: 'German Modular Systems',
+    logo: '/images/brands/hettich.svg',
+  },
+  {
+    name: 'Blum',
+    category: 'Soft-Close Hinges & Lift Systems',
+    logo: '/images/brands/blum.png',
+    tileBg: 'bg-[#EB6909]',
+  },
+  {
+    name: 'Häfele',
+    category: 'Architectural Hardware & Lighting',
+    logo: '/images/brands/hafele.png',
+  },
+  {
+    name: 'Jaquar Group',
+    category: 'Sanitaryware & Luxury Bath Fittings',
+    logo: '/images/brands/jaquar.png',
+  },
+];
+
+function BrandTile({ brand }: { brand: BrandEntry }) {
+  return (
+    <div className="bg-white rounded-[12px] p-4 border border-[#E2DFD7] hover:border-[#D4AF37] shadow-[0_2px_12px_rgba(23,23,23,0.03)] hover:shadow-[0_10px_24px_rgba(212,175,55,0.14)] transition-all flex flex-col items-center text-center group">
+      <div
+        className={`w-full h-20 rounded-[8px] px-4 py-3 flex items-center justify-center overflow-hidden border border-[#F0ECE3] ${
+          brand.tileBg || 'bg-white'
+        }`}
+      >
+        <img
+          src={brand.logo}
+          alt={brand.name}
+          className="max-h-14 max-w-full w-auto object-contain group-hover:scale-105 transition-transform duration-300"
+        />
+      </div>
+      <div className="mt-3">
+        <div className="font-heading font-semibold text-xs sm:text-sm text-[#171717]">
+          {brand.name}
+        </div>
+        <div className="text-[11px] text-[#555555] mt-0.5 leading-snug">{brand.category}</div>
+      </div>
+    </div>
+  );
+}
+
 export default function PartnerBrandLogos() {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5 sm:gap-4">
-      {BRAND_LOGOS.map((brand) => (
-        <div
-          key={brand.name}
-          className="bg-[#FAF8F4] hover:bg-white border border-[#E2DFD7] hover:border-[#D4AF37] rounded-[12px] px-4 py-4 flex flex-col items-center justify-center gap-1.5 shadow-[0_2px_10px_rgba(23,23,23,0.03)] transition-all"
-        >
-          <div className="flex items-center justify-center w-full overflow-hidden">
-            {brand.renderLogo()}
+    <div className="space-y-8 text-left">
+      {/* Header Banner */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div className="inline-flex items-center gap-2 bg-[#FAF6EC] border border-[#D4AF37]/50 text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-3.5 py-1.5 rounded-full mb-3">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#B84B1D]" />
+            <span>Authorized Materials &amp; Hardware</span>
           </div>
-          <span className="text-[11px] font-medium text-[#7A7267] tracking-wide">
-            {brand.category}
-          </span>
+          <h3 className="text-2xl sm:text-[34px] font-semibold text-[#171717] leading-[1.15]">
+            Built Exclusively With Original Certified Brands
+          </h3>
         </div>
-      ))}
+        <p className="text-sm text-[#555555] max-w-md leading-relaxed">
+          Every project uses manufacturer-backed plywood, German modular fittings, waterproofing membranes, and architectural finishes with full batch traceability.
+        </p>
+      </div>
+
+      {/* Categorized Brand Panels */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Panel 1: Structural Materials, Finishes & Waterproofing (7 cols) */}
+        <div className="lg:col-span-7 bg-[#F5F3EE] rounded-[16px] p-5 sm:p-6 border border-[#E2DFD7]">
+          <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-[#E2DFD7]">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-[8px] bg-white border border-[#D4AF37]/50 flex items-center justify-center text-[#B84B1D]">
+                <Layers className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="font-heading font-semibold text-sm sm:text-base text-[#171717]">
+                  Plywood, Boards, Paints &amp; Waterproofing
+                </h4>
+                <p className="text-[11px] text-[#555555]">IS:710 BWP Timber, Gypsum &amp; Construction Chemistry</p>
+              </div>
+            </div>
+            <span className="hidden sm:inline-flex text-[11px] font-semibold bg-white border border-[#E2DFD7] text-[#171717] px-3 py-1 rounded-full">
+              6 Authorized Lines
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            {MATERIALS_AND_CHEMICALS.map((brand) => (
+              <BrandTile key={brand.name} brand={brand} />
+            ))}
+          </div>
+        </div>
+
+        {/* Panel 2: Architectural Hardware, Fittings & Bathware (5 cols) */}
+        <div className="lg:col-span-5 bg-[#F5F3EE] rounded-[16px] p-5 sm:p-6 border border-[#E2DFD7]">
+          <div className="flex items-center justify-between gap-3 mb-5 pb-3 border-b border-[#E2DFD7]">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-[8px] bg-white border border-[#D4AF37]/50 flex items-center justify-center text-[#8C6D14]">
+                <Wrench className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="font-heading font-semibold text-sm sm:text-base text-[#171717]">
+                  Modular Hardware &amp; Bathware
+                </h4>
+                <p className="text-[11px] text-[#555555]">Precision Soft-Close Hinges, Fittings &amp; Sanitary</p>
+              </div>
+            </div>
+            <span className="hidden sm:inline-flex text-[11px] font-semibold bg-white border border-[#E2DFD7] text-[#171717] px-3 py-1 rounded-full">
+              4 OEM Partners
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3.5">
+            {HARDWARE_AND_BATHWARE.map((brand) => (
+              <BrandTile key={brand.name} brand={brand} />
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

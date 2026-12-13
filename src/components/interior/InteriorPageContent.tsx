@@ -1425,13 +1425,7 @@ export default function InteriorPageContent() {
       {/* 9. TRUSTED BRANDS & TESTIMONIALS */}
       <section className="py-12 sm:py-14 bg-white">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="mb-16 text-center">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B84B1D] block mb-2">
-              Authorized Materials &amp; Hardware
-            </span>
-            <h3 className="text-2xl sm:text-3xl font-semibold text-[#171717] mb-8">
-              Trusted Brands We Build With
-            </h3>
+          <div className="mb-14">
             <PartnerBrandLogos />
           </div>
 

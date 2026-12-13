@@ -478,14 +478,8 @@ export default function WaterproofingOriginalContent() {
       <ProjectsGallery onOpenConsultation={(projectTitle) => openConsultation(projectTitle)} />
 
       {/* Trusted Material & Chemical Brand Logos */}
-      <section className="py-14 bg-white border-t border-[#E2DFD7]">
-        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B84B1D] block mb-2">
-            Authorized Brands &amp; Specifications
-          </span>
-          <h3 className="text-2xl sm:text-3xl font-semibold text-[#171717] mb-8">
-            Trusted Partners We Work With
-          </h3>
+      <section className="py-12 sm:py-14 bg-white border-t border-[#E2DFD7]">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <PartnerBrandLogos />
         </div>
       </section>
