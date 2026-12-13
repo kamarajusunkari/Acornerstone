@@ -229,54 +229,52 @@ export default function InteriorPageContent() {
           />
         ))}
         {/* Lighter translucent mask so interior photography remains rich & visible */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#171717]/50 via-[#171717]/28 to-[#171717]/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#171717]/45 via-[#171717]/22 to-[#171717]/10" />
 
         <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Editorial Copy — Second on Mobile, First on Desktop */}
             <div className="lg:col-span-7 text-white order-2 lg:order-1">
-              <div className="inline-flex items-center gap-2 bg-[#171717]/65 backdrop-blur-md border border-[#D4AF37]/50 text-[#D4AF37] text-xs font-medium uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-6">
-                <Sparkles className="w-3.5 h-3.5" />
+              <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-white/95 text-xs font-medium uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-6">
+                <Sparkles className="w-3.5 h-3.5 text-white/90" />
                 <span>Cornerstone Interiors &middot; Architectural Design Studio</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-semibold text-white leading-[1.08] mb-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]">
+              <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-semibold text-white leading-[1.08] mb-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.4)]">
                 Home to timeless,{' '}
-                <span className="text-[#D4AF37]">moisture-safe</span> interiors.
+                <span className="text-[#E8C962]">moisture-safe</span> interiors.
               </h1>
 
-              <p className="text-base sm:text-lg text-white/95 max-w-2xl leading-relaxed mb-8 drop-shadow-[0_1px_10px_rgba(0,0,0,0.45)]">
+              <p className="text-base sm:text-lg text-white/95 max-w-2xl leading-relaxed mb-8 drop-shadow-[0_1px_10px_rgba(0,0,0,0.4)]">
                 Bespoke modular kitchens, custom wardrobes, architectural ceilings, and full-home turnkey execution — engineered over damp-proof foundations with a 10-year warranty.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="#estimator"
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-[#F47721] via-[#DF5D1C] to-[#B84116] hover:brightness-105 text-white font-semibold text-[15px] px-7 py-3.5 rounded-[10px] shadow-[0_6px_20px_rgba(212,85,27,0.45)] transition-all"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-[#D96B27] to-[#B84B1D] hover:brightness-105 text-white font-semibold text-[15px] px-7 py-3.5 rounded-[10px] shadow-[0_6px_20px_rgba(184,75,29,0.35)] transition-all"
                 >
                   <span>Calculate Interior Cost</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
                   href="#inspirations"
-                  className="inline-flex items-center gap-2 bg-white/95 hover:bg-[#FAF6EC] border border-[#D4AF37] text-[#171717] font-semibold text-[15px] px-7 py-3.5 rounded-[10px] shadow-sm transition-all"
+                  className="inline-flex items-center gap-2 bg-white/90 hover:bg-white border border-white/60 text-[#171717] font-semibold text-[15px] px-7 py-3.5 rounded-[10px] shadow-sm transition-all"
                 >
                   <span>Explore Design Gallery</span>
                 </a>
               </div>
             </div>
 
-            {/* Premium Floating Lead Form Card — First on Mobile, Right on Desktop */}
+            {/* Clean Premium Floating Lead Form Card — First on Mobile, Right on Desktop */}
             <div className="lg:col-span-5 order-1 lg:order-2">
-              <div className="bg-white/95 backdrop-blur-md rounded-[12px] overflow-hidden shadow-[0_24px_60px_-12px_rgba(23,23,23,0.42),0_10px_28px_-6px_rgba(212,175,55,0.22)] border border-[#D4AF37]/45 text-[#171717]">
-                <div className="h-1.5 bg-gradient-to-r from-[#D4AF37] via-[#F47721] to-[#B84116]" />
-                <div className="p-6 sm:p-8">
+              <div className="bg-white/95 backdrop-blur-md rounded-[12px] p-6 sm:p-8 shadow-[0_24px_60px_-12px_rgba(23,23,23,0.28)] border border-white/70 text-[#171717]">
                 {heroSubmitted ? (
                   <div className="py-10 text-center flex flex-col items-center">
-                    <div className="w-14 h-14 rounded-[10px] bg-[#F5F3EE] text-[#171717] flex items-center justify-center mb-4 border border-[#D4AF37]">
-                      <CheckCircle2 className="w-7 h-7 text-[#D4AF37]" />
+                    <div className="w-14 h-14 rounded-[10px] bg-[#F5F3EE] text-[#171717] flex items-center justify-center mb-4 border border-[#E2DFD7]">
+                      <CheckCircle2 className="w-7 h-7 text-[#C89F2B]" />
                     </div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#171717] bg-[#F5F3EE] border border-[#D4AF37] px-3 py-1 rounded-[8px] mb-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#555555] bg-[#F5F3EE] border border-[#E2DFD7] px-3 py-1 rounded-[8px] mb-2">
                       REF: {heroSubmitted.referenceId}
                     </span>
                     <h3 className="text-2xl font-semibold text-[#171717] mb-2">
@@ -290,14 +288,14 @@ export default function InteriorPageContent() {
                         href={heroSubmitted.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-[#F47721] to-[#B84116] text-white text-sm font-semibold py-3 rounded-[10px]"
+                        className="flex-1 flex items-center justify-center gap-2 bg-gradient-to-r from-[#D96B27] to-[#B84B1D] text-white text-sm font-semibold py-3 rounded-[10px]"
                       >
                         <MessageSquare className="w-4 h-4" />
                         <span>Chat on WhatsApp</span>
                       </a>
                       <button
                         onClick={() => setHeroSubmitted(null)}
-                        className="flex-1 bg-white border border-[#D4AF37]/60 text-[#171717] text-sm font-semibold py-3 rounded-[10px]"
+                        className="flex-1 bg-white border border-[#E2DFD7] text-[#171717] text-sm font-semibold py-3 rounded-[10px]"
                       >
                         Book Another
                       </button>
@@ -306,7 +304,7 @@ export default function InteriorPageContent() {
                 ) : (
                   <form onSubmit={handleHeroSubmit} className="flex flex-col gap-4">
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] block mb-1">
+                      <span className="text-xs font-medium uppercase tracking-[0.16em] text-[#7A7267] block mb-1">
                         Private Design Session
                       </span>
                       <h2 className="text-2xl sm:text-[26px] font-semibold text-[#171717]">
@@ -324,10 +322,10 @@ export default function InteriorPageContent() {
                             key={fp}
                             type="button"
                             onClick={() => setHeroForm({ ...heroForm, floorplan: fp })}
-                            className={`px-3.5 py-1.5 rounded-[8px] text-xs font-semibold border transition-all ${
+                            className={`px-3.5 py-1.5 rounded-[8px] text-xs font-medium border transition-all ${
                               heroForm.floorplan === fp
-                                ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] border-[#B89026]'
-                                : 'bg-white text-[#555555] border-[#E2DFD7] hover:border-[#D4AF37]'
+                                ? 'bg-[#F5F3EE] text-[#171717] border-[#B89026]/60 font-semibold shadow-xs'
+                                : 'bg-white text-[#555555] border-[#E6E4DF] hover:border-[#CFCBC2]'
                             }`}
                           >
                             {fp}
@@ -346,10 +344,10 @@ export default function InteriorPageContent() {
                             key={purp}
                             type="button"
                             onClick={() => setHeroForm({ ...heroForm, purpose: purp })}
-                            className={`py-2 rounded-[8px] text-xs font-semibold border transition-all ${
+                            className={`py-2 rounded-[8px] text-xs font-medium border transition-all ${
                               heroForm.purpose === purp
-                                ? 'bg-gradient-to-r from-[#F47721] to-[#B84116] text-white border-transparent'
-                                : 'bg-white text-[#555555] border-[#E2DFD7] hover:border-[#D4AF37]'
+                                ? 'bg-[#F5F3EE] text-[#171717] border-[#B89026]/60 font-semibold shadow-xs'
+                                : 'bg-white text-[#555555] border-[#E6E4DF] hover:border-[#CFCBC2]'
                             }`}
                           >
                             {purp}
@@ -365,7 +363,7 @@ export default function InteriorPageContent() {
                         placeholder="Your Name *"
                         value={heroForm.fullName}
                         onChange={(e) => setHeroForm({ ...heroForm, fullName: e.target.value })}
-                        className="w-full p-3.5 rounded-[8px] border border-[#E2DFD7] bg-[#F5F3EE] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full p-3.5 rounded-[8px] border border-[#E6E4DF] bg-[#F8F7F4] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#B89026]/70"
                       />
                       <input
                         type="tel"
@@ -373,25 +371,24 @@ export default function InteriorPageContent() {
                         placeholder="Phone Number *"
                         value={heroForm.phone}
                         onChange={(e) => setHeroForm({ ...heroForm, phone: e.target.value })}
-                        className="w-full p-3.5 rounded-[8px] border border-[#E2DFD7] bg-[#F5F3EE] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#D4AF37]"
+                        className="w-full p-3.5 rounded-[8px] border border-[#E6E4DF] bg-[#F8F7F4] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#B89026]/70"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={heroSubmitting}
-                      className="w-full bg-gradient-to-r from-[#F47721] via-[#DF5D1C] to-[#B84116] hover:brightness-105 text-white font-semibold text-[15px] py-3.5 rounded-[10px] shadow-[0_6px_20px_rgba(212,85,27,0.35)] transition-all flex items-center justify-center gap-2 mt-1"
+                      className="w-full bg-gradient-to-r from-[#D96B27] to-[#B84B1D] hover:brightness-105 text-white font-semibold text-[15px] py-3.5 rounded-[10px] shadow-[0_6px_18px_rgba(184,75,29,0.28)] transition-all flex items-center justify-center gap-2 mt-1"
                     >
                       <span>{heroSubmitting ? 'Booking Session...' : 'Get Free Quote'}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 
-                    <p className="text-xs text-center text-[#555555]">
+                    <p className="text-xs text-center text-[#7A7267]">
                       Includes complimentary laser measurement &amp; moisture audit.
                     </p>
                   </form>
                 )}
-                </div>
               </div>
             </div>
           </div>

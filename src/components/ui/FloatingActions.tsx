@@ -28,7 +28,7 @@ export default function FloatingActions({ onOpenConsultation }: FloatingActionsP
   )}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-2.5 items-end">
+    <div className="fixed bottom-20 right-4 xl:bottom-6 xl:right-6 z-40 flex flex-col gap-2.5 items-end">
       {showScrollTop && (
         <button
           onClick={scrollToTop}
