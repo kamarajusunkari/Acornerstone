@@ -8,18 +8,18 @@ export default function ProcessTimeline() {
   const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
 
   return (
-    <section className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7] relative">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 bg-[#FBF1EE] border border-[#F7DFD8] text-[#B83A20] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4">
-            <ClipboardCheck className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 bg-white border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
+            <ClipboardCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>Our Systematic Methodology</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F1012] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-[40px] font-semibold text-[#171717] mb-4 leading-[1.15]">
             From Problem Identification to Protection
           </h2>
-          <p className="text-base text-gray-600 leading-relaxed">
+          <p className="text-base text-[#555555] leading-relaxed">
             Our 7-step systematic execution guarantees long-lasting waterproofing, leak arrest, and concrete rehabilitation.
           </p>
         </div>
@@ -32,27 +32,27 @@ export default function ProcessTimeline() {
               <button
                 key={step.step}
                 onClick={() => setActiveStepIndex(idx)}
-                className={`text-left p-4 rounded-2xl border transition-all flex flex-col justify-between ${
+                className={`text-left p-4 rounded-[12px] border transition-colors flex flex-col justify-between ${
                   isActive
-                    ? 'bg-[#B83A20] text-white border-[#B83A20] shadow-lg shadow-[#B83A20]/25 scale-[1.02]'
-                    : 'bg-[#F8F9FA] text-[#0F1012] border-gray-200 hover:border-[#B83A20] hover:bg-white'
+                    ? 'bg-[#171717] text-white border-[#171717]'
+                    : 'bg-white text-[#171717] border-[#E2DFD7] hover:border-[#D4AF37]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
                     <span
-                      className={`font-heading font-extrabold text-sm px-2 py-0.5 rounded-md ${
-                        isActive ? 'bg-white text-[#B83A20]' : 'bg-gray-200 text-[#0F1012]'
+                      className={`font-heading font-semibold text-xs px-2.5 py-0.5 rounded-[8px] ${
+                        isActive ? 'bg-[#D4AF37] text-[#171717]' : 'bg-[#F5F3EE] text-[#171717] border border-[#E2DFD7]'
                       }`}
                     >
                       {step.step}
                     </span>
                   </div>
-                  <h3 className={`font-heading font-bold text-xs sm:text-sm leading-snug mb-1 ${isActive ? 'text-white' : 'text-[#0F1012]'}`}>
+                  <h3 className={`font-heading font-medium text-xs sm:text-sm leading-snug mb-1 ${isActive ? 'text-white' : 'text-[#171717]'}`}>
                     {step.title}
                   </h3>
                 </div>
-                <span className={`text-[10px] mt-2 line-clamp-2 ${isActive ? 'text-[#F7DFD8]' : 'text-gray-500'}`}>
+                <span className={`text-[10px] mt-2 line-clamp-2 ${isActive ? 'text-[#CCCCCC]' : 'text-[#555555]'}`}>
                   {step.description}
                 </span>
               </button>
@@ -61,27 +61,27 @@ export default function ProcessTimeline() {
         </div>
 
         {/* Active Step Detail Callout */}
-        <div className="bg-[#17181C] text-white rounded-3xl p-8 border border-gray-800 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-[#171717] text-white rounded-[12px] p-8 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-[#B83A20] text-white font-heading font-extrabold text-xl flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-14 h-14 rounded-[10px] bg-[#D4AF37] text-[#171717] font-heading font-semibold text-xl flex items-center justify-center shrink-0">
               {PROCESS_STEPS[activeStepIndex].step}
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#EEB5A5]">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D4AF37]">
                   Step {PROCESS_STEPS[activeStepIndex].step} Deep Dive
                 </span>
-                <span className="w-1 h-1 rounded-full bg-gray-500" />
-                <span className="text-xs text-gray-400">Standard Operating Protocol</span>
+                <span className="w-1 h-1 rounded-full bg-[#555555]" />
+                <span className="text-xs text-[#999999]">Standard Operating Protocol</span>
               </div>
-              <h3 className="font-heading font-extrabold text-2xl text-white mb-2">
+              <h3 className="text-2xl font-semibold text-white mb-2">
                 {PROCESS_STEPS[activeStepIndex].title}
               </h3>
-              <p className="text-sm text-gray-300 leading-relaxed max-w-2xl mb-3">
+              <p className="text-sm text-[#CCCCCC] leading-relaxed max-w-2xl mb-3">
                 {PROCESS_STEPS[activeStepIndex].description}
               </p>
-              <div className="inline-flex items-center gap-2 bg-white/10 text-[#EEB5A5] text-xs font-bold px-3 py-1.5 rounded-lg">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 text-[#D4AF37] text-xs font-medium px-3.5 py-1.5 rounded-[8px]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
                 <span>Key Deliverable: {PROCESS_STEPS[activeStepIndex].keyDeliverable}</span>
               </div>
             </div>
@@ -90,13 +90,13 @@ export default function ProcessTimeline() {
           <div className="shrink-0 flex items-center gap-2">
             <button
               onClick={() => setActiveStepIndex((prev) => (prev > 0 ? prev - 1 : PROCESS_STEPS.length - 1))}
-              className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors"
+              className="px-5 py-2.5 rounded-[10px] bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
             >
               Previous
             </button>
             <button
               onClick={() => setActiveStepIndex((prev) => (prev < PROCESS_STEPS.length - 1 ? prev + 1 : 0))}
-              className="px-4 py-2 rounded-xl bg-[#B83A20] hover:bg-[#9E2E16] text-xs font-bold text-white transition-colors flex items-center gap-1"
+              className="px-5 py-2.5 rounded-[10px] bg-[#F47721] hover:bg-[#d96312] text-xs font-semibold text-white transition-colors flex items-center gap-1"
             >
               <span>Next Step</span>
               <ArrowRight className="w-3.5 h-3.5" />

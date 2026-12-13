@@ -5,7 +5,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#B83A20',
+  themeColor: '#171717',
 };
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased font-sans bg-white text-[#17181C] selection:bg-[#B83A20] selection:text-white">
+      <body className="antialiased bg-[#F5F3EE] text-[#555555] selection:bg-[#171717] selection:text-[#D4AF37]">
         {children}
       </body>
     </html>

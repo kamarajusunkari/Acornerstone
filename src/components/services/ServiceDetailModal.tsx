@@ -13,123 +13,67 @@ interface ServiceDetailModalProps {
 export default function ServiceDetailModal({ service, onClose, onSelectConsultation }: ServiceDetailModalProps) {
   if (!service) return null;
 
+  const sections = [
+    { label: 'Suitable For:', items: service.suitableFor },
+    { label: 'Solutions Include:', items: service.solutions },
+    { label: 'Application Areas:', items: service.applications },
+    { label: 'Product Applications:', items: service.productApplications },
+    { label: 'Repair & Rehabilitation Scope:', items: service.repairFocus },
+  ].filter((sec) => sec.items && sec.items.length > 0);
+
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl border border-gray-100">
-        {/* Close Button */}
+    <div className="fixed inset-0 z-50 bg-[#171717]/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white rounded-[12px] max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-lg border border-[#E2DFD7]">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700 transition-colors"
+          className="absolute top-5 right-5 w-9 h-9 rounded-[8px] bg-[#F5F3EE] hover:bg-[#E2DFD7] flex items-center justify-center text-[#171717] transition-colors"
+          aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Modal Header */}
         <div className="flex items-center gap-3 mb-4">
-          <span className="font-heading font-extrabold text-xs text-[#B83A20] bg-[#FBF1EE] px-3 py-1 rounded-full border border-[#F7DFD8]">
+          <span className="font-heading font-semibold text-xs text-[#171717] bg-[#F5F3EE] px-3 py-1 rounded-[8px] border border-[#D4AF37]">
             SERVICE {service.num}
           </span>
-          <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+          <span className="text-xs font-semibold text-[#555555] uppercase tracking-wider">
             {service.tag}
           </span>
         </div>
 
-        <h3 className="font-heading font-extrabold text-2xl sm:text-3xl text-[#0F1012] mb-2">
+        <h3 className="text-2xl sm:text-3xl font-semibold text-[#171717] mb-2">
           {service.title}
         </h3>
-        <p className="text-sm font-semibold text-[#B83A20] mb-4">
+        <p className="text-sm font-medium text-[#F47721] mb-4">
           {service.subtitle}
         </p>
 
-        <p className="text-sm text-[#4B4F5E] leading-relaxed mb-6">
+        <p className="text-base text-[#555555] leading-relaxed mb-6">
           {service.description}
         </p>
 
-        {/* Scope Lists */}
-        {service.suitableFor && (
-          <div className="mb-6">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0F1012] mb-3">
-              Suitable For:
+        {sections.map((sec) => (
+          <div key={sec.label} className="mb-6">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#171717] mb-3">
+              {sec.label}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {service.suitableFor.map((item) => (
-                <div key={item} className="flex items-center gap-2 text-xs font-medium text-gray-700 bg-gray-50 p-2.5 rounded-lg border border-gray-100">
-                  <CheckCircle2 className="w-4 h-4 text-[#B83A20] shrink-0" />
+              {sec.items!.map((item) => (
+                <div
+                  key={item}
+                  className="flex items-center gap-2 text-xs font-medium text-[#171717] bg-[#F5F3EE] p-2.5 rounded-[8px] border border-[#E2DFD7]"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
             </div>
           </div>
-        )}
+        ))}
 
-        {service.solutions && (
-          <div className="mb-6">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0F1012] mb-3">
-              Solutions Include:
-            </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {service.solutions.map((item) => (
-                <div key={item} className="flex items-center gap-2 text-xs font-medium text-gray-700 bg-gray-50 p-2.5 rounded-lg border border-gray-100">
-                  <CheckCircle2 className="w-4 h-4 text-[#B83A20] shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {service.applications && (
-          <div className="mb-6">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0F1012] mb-3">
-              Application Areas:
-            </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {service.applications.map((item) => (
-                <div key={item} className="flex items-center gap-2 text-xs font-medium text-gray-700 bg-gray-50 p-2.5 rounded-lg border border-gray-100">
-                  <CheckCircle2 className="w-4 h-4 text-[#B83A20] shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {service.productApplications && (
-          <div className="mb-6">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0F1012] mb-3">
-              Product Applications:
-            </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {service.productApplications.map((item) => (
-                <div key={item} className="flex items-center gap-2 text-xs font-medium text-gray-700 bg-gray-50 p-2.5 rounded-lg border border-gray-100">
-                  <CheckCircle2 className="w-4 h-4 text-[#B83A20] shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {service.repairFocus && (
-          <div className="mb-6">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#0F1012] mb-3">
-              Repair &amp; Rehabilitation Scope:
-            </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {service.repairFocus.map((item) => (
-                <div key={item} className="flex items-center gap-2 text-xs font-medium text-gray-700 bg-gray-50 p-2.5 rounded-lg border border-gray-100">
-                  <CheckCircle2 className="w-4 h-4 text-[#B83A20] shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Modal Action Footer */}
-        <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-gray-500">
-            <ShieldCheck className="w-4 h-4 text-[#B83A20]" />
+        <div className="pt-4 border-t border-[#E2DFD7] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#555555]">
+            <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
             <span>Includes 100% Quality Inspection</span>
           </div>
 
@@ -138,7 +82,7 @@ export default function ServiceDetailModal({ service, onClose, onSelectConsultat
               onClose();
               onSelectConsultation(service.title);
             }}
-            className="flex items-center gap-2 bg-gradient-to-r from-[#C84B31] to-[#9E2E16] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all"
+            className="flex items-center gap-2 bg-[#171717] hover:bg-[#F47721] text-white text-sm font-semibold px-6 py-3 rounded-[10px] transition-colors"
           >
             <span>Book Consultation for this Service</span>
             <ArrowRight className="w-4 h-4" />

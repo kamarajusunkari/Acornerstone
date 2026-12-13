@@ -20,76 +20,78 @@ export default function FAQAccordion() {
 
   return (
     <section id="faq" className="py-24 bg-white relative">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-[#FBF1EE] border border-[#F7DFD8] text-[#B83A20] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>FREQUENTLY ASKED QUESTIONS</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F1012] tracking-tight mb-4">
-            Got Questions? We Have Answers.
-          </h2>
-          <p className="text-base text-gray-600 leading-relaxed">
-            Everything you need to know about our waterproofing, structural repair, and construction chemical practices.
-          </p>
-        </div>
-
-        {/* Search Input */}
-        <div className="relative mb-8">
-          <input
-            type="text"
-            placeholder="Search questions (e.g., existing buildings, warranty, chemicals)..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-12 pr-4 py-3.5 rounded-2xl border border-gray-200 bg-[#F8F9FA] text-sm text-[#0F1012] focus:bg-white focus:outline-none focus:border-[#B83A20] transition-colors shadow-xs"
-          />
-          <Search className="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" />
-        </div>
-
-        {/* FAQ Accordion List */}
-        <div className="flex flex-col gap-3.5">
-          {filteredFaqs.map((faq) => {
-            const isOpen = openId === faq.id;
-            return (
-              <div
-                key={faq.id}
-                className={`rounded-2xl border transition-all overflow-hidden ${
-                  isOpen
-                    ? 'bg-[#FDF9F6] border-[#B83A20] shadow-sm'
-                    : 'bg-white border-gray-200 hover:border-gray-300'
-                }`}
-              >
-                <button
-                  onClick={() => toggleItem(faq.id)}
-                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4"
-                >
-                  <span className="font-heading font-bold text-base sm:text-lg text-[#0F1012]">
-                    {faq.question}
-                  </span>
-                  <div
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
-                      isOpen ? 'bg-[#B83A20] text-white rotate-180' : 'bg-gray-100 text-gray-600'
-                    }`}
-                  >
-                    <ChevronDown className="w-4 h-4" />
-                  </div>
-                </button>
-
-                {isOpen && (
-                  <div className="px-5 pb-6 sm:px-6 text-sm text-[#4B4F5E] leading-relaxed animate-in fade-in duration-200">
-                    <p className="pt-2 border-t border-[#F0E6DE]">{faq.answer}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-
-          {filteredFaqs.length === 0 && (
-            <div className="text-center py-12 text-gray-500 text-sm">
-              No matching questions found. Feel free to contact our expert team directly!
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Sticky Header + Search */}
+          <div className="lg:col-span-4">
+            <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
+              <HelpCircle className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span>Frequently Asked Questions</span>
             </div>
-          )}
+            <h2 className="text-3xl sm:text-[38px] font-semibold text-[#171717] mb-4 leading-[1.15]">
+              Got Questions? We Have Answers.
+            </h2>
+            <p className="text-base text-[#555555] leading-relaxed mb-6">
+              Everything you need to know about our waterproofing, structural repair, and construction chemical practices.
+            </p>
+
+            {/* Search Input */}
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Search questions..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-11 pr-4 py-3.5 rounded-[8px] border border-[#E2DFD7] bg-[#F5F3EE] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#D4AF37] transition-colors"
+              />
+              <Search className="w-4 h-4 text-[#555555] absolute left-4 top-1/2 -translate-y-1/2" />
+            </div>
+          </div>
+
+          {/* Right Accordion List */}
+          <div className="lg:col-span-8 flex flex-col gap-3.5">
+            {filteredFaqs.map((faq) => {
+              const isOpen = openId === faq.id;
+              return (
+                <div
+                  key={faq.id}
+                  className={`rounded-[12px] border transition-colors overflow-hidden ${
+                    isOpen
+                      ? 'bg-[#F5F3EE] border-[#D4AF37]'
+                      : 'bg-white border-[#E2DFD7] hover:border-[#D4AF37]'
+                  }`}
+                >
+                  <button
+                    onClick={() => toggleItem(faq.id)}
+                    className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4"
+                  >
+                    <span className="font-heading font-medium text-base sm:text-lg text-[#171717]">
+                      {faq.question}
+                    </span>
+                    <div
+                      className={`w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 transition-transform duration-300 ${
+                        isOpen ? 'bg-[#171717] text-[#D4AF37] rotate-180' : 'bg-[#F5F3EE] text-[#171717]'
+                      }`}
+                    >
+                      <ChevronDown className="w-4 h-4" />
+                    </div>
+                  </button>
+
+                  {isOpen && (
+                    <div className="px-5 pb-6 sm:px-6 text-sm sm:text-base text-[#555555] leading-relaxed">
+                      <p className="pt-2 border-t border-[#E2DFD7]">{faq.answer}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {filteredFaqs.length === 0 && (
+              <div className="text-center py-12 text-[#555555] text-sm border border-[#E2DFD7] rounded-[12px] bg-[#F5F3EE]">
+                No matching questions found. Feel free to contact our expert team directly!
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

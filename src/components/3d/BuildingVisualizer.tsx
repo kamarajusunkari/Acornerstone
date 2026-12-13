@@ -432,7 +432,7 @@ export default function BuildingVisualizer() {
   }, [activeLayer, explodedView]);
 
   return (
-    <div className="relative w-full h-[520px] rounded-2xl bg-white border border-gray-200 shadow-xl overflow-hidden flex flex-col group">
+    <div className="relative w-full h-[520px] rounded-[12px] bg-white border border-[#E2DFD7] shadow-sm overflow-hidden flex flex-col group">
       {/* 3D Canvas Mount */}
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
@@ -440,8 +440,8 @@ export default function BuildingVisualizer() {
       {isLoading && (
         <div className="absolute inset-0 bg-white/90 backdrop-blur-sm flex items-center justify-center z-20">
           <div className="flex flex-col items-center gap-2">
-            <div className="w-8 h-8 border-3 border-[#B83A20] border-t-transparent rounded-full animate-spin" />
-            <span className="text-xs font-bold text-gray-600 uppercase tracking-wider">
+            <div className="w-8 h-8 border-3 border-[#D4AF37] border-t-transparent rounded-full animate-spin" />
+            <span className="text-xs font-semibold text-[#555555] uppercase tracking-wider">
               Rendering 3D Structural Simulator...
             </span>
           </div>
@@ -450,57 +450,57 @@ export default function BuildingVisualizer() {
 
       {/* Top Floating Badges */}
       <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none z-10">
-        <div className="bg-[#0F1012]/85 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm pointer-events-auto">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot" />
+        <div className="bg-[#171717]/90 backdrop-blur-md text-white text-[11px] font-semibold px-3 py-1.5 rounded-[8px] flex items-center gap-2 pointer-events-auto">
+          <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse-dot" />
           <span>Interactive 3D Structure Simulator</span>
         </div>
 
-        <div className="bg-white/90 backdrop-blur-md border border-gray-200 text-[#0F1012] text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-sm pointer-events-auto hidden sm:flex items-center gap-1">
-          <RotateCw className="w-3 h-3 text-[#B83A20]" />
+        <div className="bg-white/95 backdrop-blur-md border border-[#E2DFD7] text-[#171717] text-[11px] font-semibold px-2.5 py-1 rounded-[8px] pointer-events-auto hidden sm:flex items-center gap-1">
+          <RotateCw className="w-3 h-3 text-[#D4AF37]" />
           <span>Drag to Orbit</span>
         </div>
       </div>
 
       {/* Bottom Interactive Control Panel */}
-      <div className="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-md border border-gray-200 p-2.5 rounded-xl shadow-lg flex flex-wrap items-center justify-between gap-2 z-10">
+      <div className="absolute bottom-3 inset-x-3 bg-white/95 backdrop-blur-md border border-[#E2DFD7] p-2.5 rounded-[10px] shadow-sm flex flex-wrap items-center justify-between gap-2 z-10">
         {/* Layer Selector Chips */}
         <div className="flex items-center gap-1.5 overflow-x-auto">
           <button
             onClick={() => setActiveLayer('all')}
-            className={`text-xs font-bold px-2.5 py-1.5 rounded-md transition-all ${
+            className={`text-xs font-semibold px-2.5 py-1.5 rounded-[8px] transition-colors ${
               activeLayer === 'all'
-                ? 'bg-[#B83A20] text-white shadow-sm'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'bg-[#171717] text-[#D4AF37]'
+                : 'bg-[#F5F3EE] text-[#555555] hover:text-[#171717]'
             }`}
           >
             All Slabs
           </button>
           <button
             onClick={() => setActiveLayer('roof')}
-            className={`text-xs font-bold px-2.5 py-1.5 rounded-md transition-all ${
+            className={`text-xs font-semibold px-2.5 py-1.5 rounded-[8px] transition-colors ${
               activeLayer === 'roof'
-                ? 'bg-[#B83A20] text-white shadow-sm'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'bg-[#171717] text-[#D4AF37]'
+                : 'bg-[#F5F3EE] text-[#555555] hover:text-[#171717]'
             }`}
           >
             Roof/Terrace
           </button>
           <button
             onClick={() => setActiveLayer('bathroom')}
-            className={`text-xs font-bold px-2.5 py-1.5 rounded-md transition-all ${
+            className={`text-xs font-semibold px-2.5 py-1.5 rounded-[8px] transition-colors ${
               activeLayer === 'bathroom'
-                ? 'bg-[#B83A20] text-white shadow-sm'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'bg-[#171717] text-[#D4AF37]'
+                : 'bg-[#F5F3EE] text-[#555555] hover:text-[#171717]'
             }`}
           >
             Wet Areas
           </button>
           <button
             onClick={() => setActiveLayer('basement')}
-            className={`text-xs font-bold px-2.5 py-1.5 rounded-md transition-all ${
+            className={`text-xs font-semibold px-2.5 py-1.5 rounded-[8px] transition-colors ${
               activeLayer === 'basement'
-                ? 'bg-[#B83A20] text-white shadow-sm'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'bg-[#171717] text-[#D4AF37]'
+                : 'bg-[#F5F3EE] text-[#555555] hover:text-[#171717]'
             }`}
           >
             Basement

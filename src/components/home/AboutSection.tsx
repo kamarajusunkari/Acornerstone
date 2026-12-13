@@ -18,27 +18,28 @@ interface AboutSectionProps {
 export default function AboutSection({ onOpenConsultation }: AboutSectionProps) {
   return (
     <section id="about" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 bg-[#FBF1EE] border border-[#F7DFD8] text-[#B83A20] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4">
+            <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
               <span>About Us</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F1012] tracking-tight leading-tight mb-4">
+            <h2 className="text-3xl sm:text-[40px] font-semibold text-[#171717] leading-[1.15] mb-4">
               Your Trusted Partner in Waterproofing &amp; Construction Solutions
             </h2>
-            <p className="text-base text-[#4B4F5E] leading-relaxed mb-4">
+            <p className="text-base sm:text-lg text-[#555555] leading-relaxed mb-4">
               Cornerstone Constructions &amp; Solutions is focused on delivering dependable waterproofing and construction chemical solutions that help extend the life of buildings and structures.
             </p>
-            <p className="text-sm text-[#6B7280] leading-relaxed mb-6">
-              We combine quality products, technical knowledge, and professional application practices to address waterproofing, leakage, repair, and protection requirements. Whether it is a new construction project or an existing structure requiring rehabilitation, we provide practical solutions based on the condition, application area, and project requirements.
+            <p className="text-base text-[#555555] leading-relaxed mb-6">
+              We combine quality products, technical knowledge, and professional application practices to address waterproofing, leakage, repair, and protection requirements across new and existing structures.
             </p>
 
             <div className="flex flex-wrap gap-4">
               <button
                 onClick={onOpenConsultation}
-                className="inline-flex items-center gap-2 bg-[#0F1012] text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl hover:bg-[#B83A20] transition-colors"
+                className="inline-flex items-center gap-2 bg-[#171717] text-white text-[15px] font-semibold px-6 py-3 rounded-[10px] hover:bg-[#F47721] transition-colors"
               >
                 <span>Request Site Inspection</span>
                 <ArrowRight className="w-4 h-4" />
@@ -48,41 +49,39 @@ export default function AboutSection({ onOpenConsultation }: AboutSectionProps) 
 
           {/* Right Feature Card */}
           <div className="lg:col-span-6">
-            <div className="bg-[#F8F9FA] rounded-3xl p-8 border border-gray-200 shadow-sm relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#B83A20]/10 rounded-full blur-2xl -z-0" />
-              
-              <h3 className="font-heading font-extrabold text-xl text-[#0F1012] mb-4">
+            <div className="bg-[#F5F3EE] rounded-[12px] p-8 border border-[#E2DFD7] shadow-sm relative overflow-hidden">
+              <h3 className="text-[22px] font-medium text-[#171717] mb-4">
                 What Sets Cornerstone Apart
               </h3>
 
               <div className="flex flex-col gap-4">
-                <div className="flex items-start gap-3.5 p-3.5 bg-white rounded-xl border border-gray-200/80 shadow-xs">
-                  <div className="w-8 h-8 rounded-lg bg-[#FBF1EE] text-[#B83A20] flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3.5 p-4 bg-white rounded-[10px] border border-[#E2DFD7]">
+                  <div className="w-8 h-8 rounded-[8px] bg-[#171717] text-[#D4AF37] flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#0F1012]">Diagnostic-First Methodology</h4>
-                    <p className="text-xs text-[#6B7280]">We never recommend blind surface coating. We identify the source of hydrostatic pressure, thermal cracks, or plumbing leaks first.</p>
+                    <h4 className="text-sm font-semibold text-[#171717]">Diagnostic-First Methodology</h4>
+                    <p className="text-xs sm:text-sm text-[#555555] mt-0.5">We never recommend blind surface coating. We identify the source of hydrostatic pressure, thermal cracks, or plumbing leaks first.</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-3.5 bg-white rounded-xl border border-gray-200/80 shadow-xs">
-                  <div className="w-8 h-8 rounded-lg bg-[#FBF1EE] text-[#B83A20] flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3.5 p-4 bg-white rounded-[10px] border border-[#E2DFD7]">
+                  <div className="w-8 h-8 rounded-[8px] bg-[#171717] text-[#D4AF37] flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#0F1012]">Authorized Chemistry Specifications</h4>
-                    <p className="text-xs text-[#6B7280]">Direct technical formulations from Dr. Fixit, Fosroc, and MYK Arment for maximum polymer adhesion.</p>
+                    <h4 className="text-sm font-semibold text-[#171717]">Authorized Chemistry Specifications</h4>
+                    <p className="text-xs sm:text-sm text-[#555555] mt-0.5">Direct technical formulations from Dr. Fixit, Fosroc, and MYK Arment for maximum polymer adhesion.</p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 p-3.5 bg-white rounded-xl border border-gray-200/80 shadow-xs">
-                  <div className="w-8 h-8 rounded-lg bg-[#FBF1EE] text-[#B83A20] flex items-center justify-center shrink-0">
+                <div className="flex items-start gap-3.5 p-4 bg-white rounded-[10px] border border-[#E2DFD7]">
+                  <div className="w-8 h-8 rounded-[8px] bg-[#171717] text-[#D4AF37] flex items-center justify-center shrink-0">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-[#0F1012]">End-to-End Execution &amp; Warranty</h4>
-                    <p className="text-xs text-[#6B7280]">Full surface preparation, crack V-grooving, multi-layer application, ponding inspection, and written project warranty.</p>
+                    <h4 className="text-sm font-semibold text-[#171717]">End-to-End Execution &amp; Warranty</h4>
+                    <p className="text-xs sm:text-sm text-[#555555] mt-0.5">Full surface preparation, crack V-grooving, multi-layer application, ponding inspection, and written project warranty.</p>
                   </div>
                 </div>
               </div>
@@ -93,29 +92,29 @@ export default function AboutSection({ onOpenConsultation }: AboutSectionProps) 
         {/* 4 Pillars of What We Stand For */}
         <div className="mt-8">
           <div className="text-center mb-10">
-            <h3 className="font-heading font-extrabold text-2xl text-[#0F1012] tracking-tight">
+            <h3 className="text-2xl sm:text-[28px] font-semibold text-[#171717]">
               What We Stand For
             </h3>
-            <p className="text-sm text-gray-500 mt-1">Our four core operational cornerstones</p>
+            <p className="text-sm text-[#555555] mt-1">Our four core operational cornerstones</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {CORE_VALUES.map((pillar, idx) => (
+            {CORE_VALUES.map((pillar) => (
               <div
                 key={pillar.title}
-                className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-xl hover:border-[#B83A20] transition-all group flex flex-col justify-between"
+                className="bg-[#F5F3EE] rounded-[12px] p-6 border border-[#E2DFD7] shadow-sm hover:border-[#D4AF37] transition-all group flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-12 h-12 rounded-xl bg-[#FBF1EE] group-hover:bg-[#B83A20] text-[#B83A20] group-hover:text-white flex items-center justify-center mb-5 transition-colors shadow-xs">
+                  <div className="w-11 h-11 rounded-[8px] bg-white border border-[#E2DFD7] group-hover:bg-[#171717] text-[#171717] group-hover:text-[#D4AF37] flex items-center justify-center mb-5 transition-colors">
                     {iconMap[pillar.icon]}
                   </div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#B83A20] bg-[#FBF1EE] px-2 py-0.5 rounded-md mb-2 inline-block">
+                  <span className="text-[10px] font-semibold uppercase tracking-widest text-[#171717] bg-white border border-[#E2DFD7] px-2.5 py-0.5 rounded-[8px] mb-2.5 inline-block">
                     {pillar.badge}
                   </span>
-                  <h4 className="font-heading font-bold text-lg text-[#0F1012] mb-2">
+                  <h4 className="text-lg font-medium text-[#171717] mb-2">
                     {pillar.title}
                   </h4>
-                  <p className="text-xs text-[#6B7280] leading-relaxed">
+                  <p className="text-sm text-[#555555] leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>

@@ -24,56 +24,52 @@ export default function FloatingActions({ onOpenConsultation }: FloatingActionsP
   };
 
   const whatsappUrl = `https://wa.me/${COMPANY_INFO.whatsapp.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-    'Hello Cornerstone Constructions! I would like to inquire about waterproofing services.'
+    'Hello Cornerstone Constructions! I would like to inquire about waterproofing, interiors, or construction services.'
   )}`;
 
   return (
-    <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-3 items-end">
-      {/* Scroll to Top */}
+    <div className="fixed bottom-6 right-6 z-40 flex flex-col gap-2.5 items-end">
       {showScrollTop && (
         <button
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className="w-11 h-11 rounded-full bg-white/95 backdrop-blur-md text-gray-700 border border-gray-200 shadow-lg hover:bg-gray-100 flex items-center justify-center transition-all hover:-translate-y-1"
+          className="w-11 h-11 rounded-[10px] bg-white text-[#171717] border border-[#D4AF37]/60 shadow-sm hover:bg-[#FAF6EC] flex items-center justify-center transition-colors"
         >
-          <ArrowUp className="w-5 h-5" />
+          <ArrowUp className="w-4 h-4 text-[#B84116]" />
         </button>
       )}
 
-      {/* Quick Cost Estimator Trigger */}
       <a
         href="#estimator"
-        aria-label="Waterproofing Cost Calculator"
-        className="w-12 h-12 rounded-full bg-[#17181C] text-white shadow-xl hover:bg-[#B83A20] flex items-center justify-center transition-all hover:scale-110 group relative"
+        aria-label="Cost Estimator"
+        className="w-11 h-11 rounded-[10px] bg-white text-[#B84116] border border-[#D4AF37]/70 shadow-sm hover:bg-gradient-to-br hover:from-[#E8C962] hover:to-[#B89026] hover:text-[#171717] flex items-center justify-center transition-all group relative"
       >
         <Calculator className="w-5 h-5" />
-        <span className="absolute right-14 bg-[#17181C] text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">
+        <span className="absolute right-14 bg-white text-[#171717] border border-[#D4AF37]/50 text-xs font-semibold px-3 py-1.5 rounded-[8px] shadow-sm opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">
           Cost Estimator
         </span>
       </a>
 
-      {/* Phone Call Trigger */}
       <a
         href={`tel:${COMPANY_INFO.phone}`}
         aria-label="Call Hotline"
-        className="w-12 h-12 rounded-full bg-[#B83A20] text-white shadow-xl hover:bg-[#9E2E16] flex items-center justify-center transition-all hover:scale-110 group relative"
+        className="w-11 h-11 rounded-[10px] bg-gradient-to-br from-[#E8C962] to-[#B89026] text-[#171717] shadow-[0_4px_14px_rgba(212,175,55,0.4)] hover:brightness-105 flex items-center justify-center transition-all group relative"
       >
         <Phone className="w-5 h-5" />
-        <span className="absolute right-14 bg-[#B83A20] text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">
+        <span className="absolute right-14 bg-white text-[#171717] border border-[#D4AF37]/50 text-xs font-semibold px-3 py-1.5 rounded-[8px] shadow-sm opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">
           Call Expert
         </span>
       </a>
 
-      {/* WhatsApp Trigger */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="w-14 h-14 rounded-full bg-[#25D366] text-white shadow-2xl hover:bg-[#20BA5A] flex items-center justify-center transition-all hover:scale-110 group relative"
+        className="w-11 h-11 rounded-[10px] bg-gradient-to-br from-[#F47721] to-[#B84116] text-white shadow-[0_4px_16px_rgba(212,85,27,0.4)] hover:brightness-105 flex items-center justify-center transition-all group relative"
       >
-        <MessageSquare className="w-6 h-6" />
-        <span className="absolute right-16 bg-[#25D366] text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">
+        <MessageSquare className="w-5 h-5" />
+        <span className="absolute right-14 bg-white text-[#171717] border border-[#D4AF37]/50 text-xs font-semibold px-3 py-1.5 rounded-[8px] shadow-sm opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity whitespace-nowrap">
           WhatsApp Instant Chat
         </span>
       </a>

@@ -36,18 +36,18 @@ export default function ServicesGrid({ onOpenConsultation }: ServicesGridProps) 
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   return (
-    <section id="services" className="py-24 bg-[#F8F9FA] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7] relative">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 bg-[#FBF1EE] border border-[#F7DFD8] text-[#B83A20] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 bg-white border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>Our Comprehensive Scope</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F1012] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-[40px] font-semibold text-[#171717] mb-4 leading-[1.15]">
             Complete Waterproofing &amp; Construction Solutions
           </h2>
-          <p className="text-base text-gray-600 leading-relaxed">
+          <p className="text-base text-[#555555] leading-relaxed">
             From foundation to terrace, we deploy scientifically proven construction chemicals and precision application techniques.
           </p>
         </div>
@@ -57,31 +57,28 @@ export default function ServicesGrid({ onOpenConsultation }: ServicesGridProps) 
           {SERVICES_DATA.map((service) => (
             <div
               key={service.id}
-              className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-xl hover:border-[#B83A20] transition-all flex flex-col justify-between group relative overflow-hidden"
+              className="bg-white rounded-[12px] p-6 border border-[#E2DFD7] shadow-sm hover:border-[#D4AF37] transition-all flex flex-col justify-between group relative overflow-hidden"
             >
-              {/* Top Accent Line */}
-              <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#C84B31] to-[#9E2E16] opacity-0 group-hover:opacity-100 transition-opacity" />
-
               {/* Large Number Watermark */}
-              <span className="font-heading font-extrabold text-4xl text-gray-200 group-hover:text-[#F7DFD8] absolute top-4 right-5 transition-colors select-none">
+              <span className="font-heading font-semibold text-3xl text-[#E2DFD7] group-hover:text-[#D4AF37]/40 absolute top-4 right-5 transition-colors select-none">
                 {service.num}
               </span>
 
               <div>
                 {/* Service Icon */}
-                <div className="w-12 h-12 rounded-xl bg-[#FBF1EE] text-[#B83A20] group-hover:bg-[#B83A20] group-hover:text-white flex items-center justify-center mb-5 transition-colors shadow-xs">
-                  {serviceIcons[service.iconName] || <Shield className="w-6 h-6" />}
+                <div className="w-11 h-11 rounded-[8px] bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] group-hover:bg-[#171717] group-hover:text-[#D4AF37] flex items-center justify-center mb-5 transition-colors">
+                  {serviceIcons[service.iconName] || <Shield className="w-5 h-5" />}
                 </div>
 
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#B83A20] bg-[#FBF1EE] px-2.5 py-1 rounded-md mb-2.5 inline-block">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#171717] bg-[#F5F3EE] border border-[#E2DFD7] px-2.5 py-1 rounded-[8px] mb-2.5 inline-block">
                   {service.tag}
                 </span>
 
-                <h3 className="font-heading font-bold text-lg text-[#0F1012] mb-2 pr-6">
+                <h3 className="text-lg font-medium text-[#171717] mb-2 pr-6">
                   {service.title}
                 </h3>
 
-                <p className="text-xs text-[#6B7280] leading-relaxed mb-6 line-clamp-3">
+                <p className="text-sm text-[#555555] leading-relaxed mb-6 line-clamp-3">
                   {service.description}
                 </p>
               </div>
@@ -89,7 +86,7 @@ export default function ServicesGrid({ onOpenConsultation }: ServicesGridProps) 
               {/* Card Action */}
               <button
                 onClick={() => setSelectedService(service)}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B83A20] group-hover:text-[#9E2E16] pt-3 border-t border-gray-100 transition-colors w-full justify-between"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#171717] hover:text-[#F47721] pt-3 border-t border-[#E2DFD7] transition-colors w-full justify-between"
               >
                 <span>Explore Technical Scope</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

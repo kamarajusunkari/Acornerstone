@@ -29,17 +29,17 @@ export default function ProjectsGallery({ onOpenConsultation }: ProjectsGalleryP
 
   return (
     <section id="projects" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 bg-[#FBF1EE] border border-[#F7DFD8] text-[#B83A20] text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4">
-            <Building className="w-3.5 h-3.5" />
-            <span>PORTFOLIO SHOWCASE</span>
+          <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
+            <Building className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <span>Portfolio Showcase</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F1012] tracking-tight mb-4">
+          <h2 className="text-3xl sm:text-[40px] font-semibold text-[#171717] mb-4 leading-[1.15]">
             Protecting Structures. Delivering Solutions.
           </h2>
-          <p className="text-base text-gray-600 leading-relaxed">
+          <p className="text-base text-[#555555] leading-relaxed">
             Explore our completed waterproofing, repair, rehabilitation, and construction chemical projects across Andhra Pradesh.
           </p>
         </div>
@@ -50,10 +50,10 @@ export default function ProjectsGallery({ onOpenConsultation }: ProjectsGalleryP
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
+              className={`px-4 py-2 rounded-[8px] text-xs font-semibold transition-colors ${
                 selectedCategory === cat
-                  ? 'bg-[#B83A20] text-white shadow-md shadow-[#B83A20]/25'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? 'bg-[#171717] text-[#D4AF37]'
+                  : 'bg-[#F5F3EE] text-[#555555] border border-[#E2DFD7] hover:border-[#D4AF37]'
               }`}
             >
               {cat === 'All' ? 'All Projects' : `${cat} Waterproofing`}
@@ -66,56 +66,54 @@ export default function ProjectsGallery({ onOpenConsultation }: ProjectsGalleryP
           {filteredProjects.map((proj) => (
             <div
               key={proj.id}
-              className="bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#B83A20] transition-all flex flex-col justify-between group"
+              className="bg-[#F5F3EE] rounded-[12px] border border-[#E2DFD7] overflow-hidden shadow-sm hover:border-[#D4AF37] transition-all flex flex-col justify-between group"
             >
               <div>
-                {/* Visual Header / Badge Pattern */}
-                <div className="h-44 bg-gradient-to-br from-[#17181C] to-[#2F323D] p-6 text-white flex flex-col justify-between relative overflow-hidden">
-                  <div className="absolute -right-8 -bottom-8 w-32 h-32 rounded-full bg-[#B83A20]/30 blur-xl" />
-                  
-                  <div className="flex items-center justify-between relative z-10">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-md">
+                {/* Visual Header */}
+                <div className="h-40 bg-[#171717] p-6 text-white flex flex-col justify-between">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest bg-white/10 px-3 py-1 rounded-[8px]">
                       {proj.category}
                     </span>
-                    <span className="text-xs font-bold text-[#EEB5A5]">
+                    <span className="text-xs font-semibold text-[#D4AF37]">
                       {proj.areaSqFt.toLocaleString()} Sq.Ft.
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-xs text-gray-300 relative z-10">
-                    <MapPin className="w-3.5 h-3.5 text-[#B83A20]" />
+                  <div className="flex items-center gap-1.5 text-xs text-[#CCCCCC]">
+                    <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
                     <span>{proj.location}</span>
                   </div>
                 </div>
 
                 {/* Project Details */}
                 <div className="p-6">
-                  <h3 className="font-heading font-extrabold text-lg text-[#0F1012] mb-3 group-hover:text-[#B83A20] transition-colors">
+                  <h3 className="text-lg font-medium text-[#171717] mb-3 group-hover:text-[#F47721] transition-colors">
                     {proj.title}
                   </h3>
 
-                  <div className="flex flex-col gap-2.5 text-xs text-[#6B7280] mb-4">
+                  <div className="flex flex-col gap-2.5 text-xs text-[#555555] mb-4">
                     <div className="flex items-start gap-2">
-                      <Layers className="w-4 h-4 text-[#B83A20] shrink-0 mt-0.5" />
-                      <span><strong>System:</strong> {proj.systemUsed}</span>
+                      <Layers className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                      <span><strong className="text-[#171717]">System:</strong> {proj.systemUsed}</span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span><strong>Outcome:</strong> {proj.problemSolved}</span>
+                      <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0 mt-0.5" />
+                      <span><strong className="text-[#171717]">Outcome:</strong> {proj.problemSolved}</span>
                     </div>
                   </div>
                 </div>
               </div>
 
               {/* Card Footer */}
-              <div className="px-6 pb-6 pt-2 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">
+              <div className="px-6 pb-6 pt-3 border-t border-[#E2DFD7] flex items-center justify-between">
+                <span className="text-[11px] font-semibold text-[#171717] bg-white px-3 py-1 rounded-[8px] border border-[#E2DFD7]">
                   {proj.status}
                 </span>
 
                 <button
                   onClick={() => onOpenConsultation(`Request details for ${proj.title}`)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#B83A20] hover:text-[#9E2E16]"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#F47721] hover:text-[#171717]"
                 >
                   <span>Inquire Similar</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
