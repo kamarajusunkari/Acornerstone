@@ -56,15 +56,24 @@ export default function QualitySafetySection({ onOpenConsultation }: QualitySafe
 
           {/* Right Brand Commitment Callout */}
           <div className="lg:col-span-6">
-            <div className="bg-[#171717] text-white rounded-[12px] p-8 sm:p-10 border border-white/10">
-              <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 text-[#D4AF37] text-[10px] font-semibold uppercase tracking-[0.16em] px-3.5 py-1 rounded-[8px] mb-6">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
-                <span>Our Commitment</span>
+            <div className="bg-[#171717] text-white rounded-[12px] overflow-hidden border border-white/10">
+              <div className="relative h-48 overflow-hidden">
+                <img
+                  src="/images/waterproofing/roof-membrane-application.jpg"
+                  alt="Cornerstone Certified Waterproofing Application"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/25 to-transparent" />
+                <div className="absolute bottom-4 left-6 sm:left-8 inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/20 text-[#D4AF37] text-[10px] font-semibold uppercase tracking-[0.16em] px-3.5 py-1 rounded-full">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <span>Our Commitment</span>
+                </div>
               </div>
 
-              <h3 className="text-2xl sm:text-[30px] font-semibold text-white mb-4 leading-snug">
-                &ldquo;We Don&apos;t Just Treat Surfaces. We Help Protect Structures.&rdquo;
-              </h3>
+              <div className="p-6 sm:p-8 sm:pt-4">
+                <h3 className="text-2xl sm:text-[28px] font-semibold text-white mb-4 leading-snug">
+                  &ldquo;We Don&apos;t Just Treat Surfaces. We Help Protect Structures.&rdquo;
+                </h3>
 
               <p className="text-sm sm:text-base text-[#CCCCCC] leading-relaxed mb-4">
                 Waterproofing is an important part of building protection. A properly selected and professionally applied system can help reduce water-related damage and improve the durability of a structure.
@@ -82,6 +91,7 @@ export default function QualitySafetySection({ onOpenConsultation }: QualitySafe
                 <div className="w-12 h-12 rounded-[10px] bg-white/5 border border-white/10 flex items-center justify-center">
                   <Lock className="w-5 h-5 text-[#D4AF37]" />
                 </div>
+              </div>
               </div>
             </div>
           </div>

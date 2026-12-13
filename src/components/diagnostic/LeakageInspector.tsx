@@ -115,6 +115,43 @@ export default function LeakageInspector({ onOpenConsultation }: LeakageInspecto
           {/* Right Diagnostic Analysis Result */}
           <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
             <div>
+              {/* Real Symptom Visual Strip */}
+              {(() => {
+                const symptomImageById: Record<string, string> = {
+                  'terrace-leakage': '/images/waterproofing/terrace-cool-roof.jpg',
+                  'roof-seepage': '/images/waterproofing/roof-membrane-application.jpg',
+                  'bathroom-leakage': '/images/waterproofing/bathroom-wet-area.jpg',
+                  'damp-walls': '/images/waterproofing/exterior-facade.jpg',
+                  'basement-seepage': '/images/waterproofing/basement-retaining.jpg',
+                  'concrete-cracks': '/images/waterproofing/moisture-inspection.jpg',
+                  'ceiling-dampness': '/images/waterproofing/bathroom-wet-area.jpg',
+                  'terrace-cracks': '/images/waterproofing/roof-membrane-application.jpg',
+                  'water-penetration': '/images/waterproofing/exterior-facade.jpg',
+                  'paint-peeling': '/images/waterproofing/exterior-facade.jpg',
+                  'concrete-deterioration': '/images/waterproofing/moisture-inspection.jpg',
+                  'joint-leakage': '/images/waterproofing/basement-retaining.jpg',
+                };
+                const visualSrc = symptomImageById[currentProblem.id] || '/images/waterproofing/moisture-inspection.jpg';
+                return (
+                  <div className="relative h-44 rounded-[10px] overflow-hidden mb-5 border border-[#E2DFD7]">
+                    <img
+                      src={visualSrc}
+                      alt={currentProblem.title}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/65 via-[#171717]/15 to-transparent" />
+                    <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white text-xs">
+                      <span className="font-semibold bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/25">
+                        Target Zone: {currentProblem.applicationArea}
+                      </span>
+                      <span className="font-semibold text-[#E8C962]">
+                        Severity: {currentProblem.severity}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* Header Badges */}
               <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2">

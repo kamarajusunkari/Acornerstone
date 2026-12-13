@@ -36,7 +36,7 @@ export default function FAQAccordion() {
             </p>
 
             {/* Search Input */}
-            <div className="relative">
+            <div className="relative mb-6">
               <input
                 type="text"
                 placeholder="Search questions..."
@@ -45,6 +45,21 @@ export default function FAQAccordion() {
                 className="w-full pl-11 pr-4 py-3.5 rounded-[8px] border border-[#E2DFD7] bg-[#F5F3EE] text-sm text-[#171717] focus:bg-white focus:outline-none focus:border-[#D4AF37] transition-colors"
               />
               <Search className="w-4 h-4 text-[#555555] absolute left-4 top-1/2 -translate-y-1/2" />
+            </div>
+
+            {/* Real Shop & Audit Visual Card */}
+            <div className="rounded-[12px] overflow-hidden border border-[#E2DFD7] bg-[#F5F3EE]">
+              <div className="h-40 overflow-hidden relative">
+                <img
+                  src="/images/waterproofing/shop-showroom.jpg"
+                  alt="Cornerstone Waterproofing Supply & Technical Desk"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/70 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3.5 text-[11px] font-semibold text-white">
+                  Technical Desk &amp; Chemical Supply · Guntur
+                </span>
+              </div>
             </div>
           </div>
 

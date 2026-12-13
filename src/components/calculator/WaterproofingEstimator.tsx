@@ -204,6 +204,31 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
           {/* Results Display Panel (Right) */}
           <div className="lg:col-span-5 p-6 sm:p-10 bg-[#171717] rounded-b-[12px] lg:rounded-bl-none lg:rounded-r-[12px] text-white flex flex-col justify-between">
             <div>
+              {/* Zone Photo Preview */}
+              {(() => {
+                const zonePhotos: Record<string, string> = {
+                  Terrace: '/images/waterproofing/terrace-cool-roof.jpg',
+                  Roof: '/images/waterproofing/roof-membrane-application.jpg',
+                  Bathroom: '/images/waterproofing/bathroom-wet-area.jpg',
+                  Basement: '/images/waterproofing/basement-retaining.jpg',
+                  'External Wall': '/images/waterproofing/exterior-facade.jpg',
+                  'Water Tank': '/images/waterproofing/basement-retaining.jpg',
+                };
+                return (
+                  <div className="relative h-28 rounded-[10px] overflow-hidden mb-5 border border-white/10">
+                    <img
+                      src={zonePhotos[areaType] || '/images/waterproofing/terrace-cool-roof.jpg'}
+                      alt={`${areaType} waterproofing`}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-[#171717]/20 to-transparent" />
+                    <span className="absolute bottom-2.5 left-3 text-[11px] font-semibold text-white/95">
+                      Selected Zone: {areaType}
+                    </span>
+                  </div>
+                );
+              })()}
+
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
                 <div>
                   <span className="text-[10px] uppercase font-semibold tracking-[0.16em] text-[#D4AF37] block">

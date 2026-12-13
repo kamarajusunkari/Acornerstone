@@ -61,11 +61,31 @@ export default function ProcessTimeline() {
         </div>
 
         {/* Active Step Detail Callout */}
-        <div className="bg-[#171717] text-white rounded-[12px] p-8 border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-[10px] bg-[#D4AF37] text-[#171717] font-heading font-semibold text-xl flex items-center justify-center shrink-0">
-              {PROCESS_STEPS[activeStepIndex].step}
-            </div>
+        <div className="bg-[#171717] text-white rounded-[12px] p-6 sm:p-8 border border-white/10 flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row items-start gap-5 flex-1">
+            {(() => {
+              const stepImages = [
+                '/images/waterproofing/moisture-inspection.jpg',
+                '/images/waterproofing/moisture-inspection.jpg',
+                '/images/waterproofing/shop-showroom.jpg',
+                '/images/waterproofing/basement-retaining.jpg',
+                '/images/waterproofing/roof-membrane-application.jpg',
+                '/images/waterproofing/terrace-cool-roof.jpg',
+                '/images/waterproofing/exterior-facade.jpg',
+              ];
+              return (
+                <div className="w-full sm:w-56 h-36 rounded-[10px] overflow-hidden border border-white/15 shrink-0 relative">
+                  <img
+                    src={stepImages[activeStepIndex % stepImages.length]}
+                    alt={PROCESS_STEPS[activeStepIndex].title}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-2 left-2 bg-[#D4AF37] text-[#171717] font-heading font-semibold text-xs px-2.5 py-0.5 rounded-[6px]">
+                    Step {PROCESS_STEPS[activeStepIndex].step}
+                  </div>
+                </div>
+              );
+            })()}
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D4AF37]">

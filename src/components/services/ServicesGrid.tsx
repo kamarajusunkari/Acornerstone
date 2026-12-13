@@ -52,47 +52,68 @@ export default function ServicesGrid({ onOpenConsultation }: ServicesGridProps) 
           </p>
         </div>
 
-        {/* 8 Services Grid */}
+        {/* 8 Services Grid with Real Images */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {SERVICES_DATA.map((service) => (
+          {SERVICES_DATA.map((service) => {
+            const serviceImageById: Record<string, string> = {
+              'roof-waterproofing': '/images/waterproofing/roof-membrane-application.jpg',
+              'terrace-waterproofing': '/images/waterproofing/terrace-cool-roof.jpg',
+              'bathroom-waterproofing': '/images/waterproofing/bathroom-wet-area.jpg',
+              'basement-waterproofing': '/images/waterproofing/basement-retaining.jpg',
+              'construction-chemicals': '/images/waterproofing/shop-showroom.jpg',
+              'concrete-repair': '/images/waterproofing/moisture-inspection.jpg',
+              'crack-repair': '/images/waterproofing/roof-membrane-application.jpg',
+              'protective-coatings': '/images/waterproofing/exterior-facade.jpg',
+            };
+            const cardImg = serviceImageById[service.id] || '/images/waterproofing/terrace-cool-roof.jpg';
+            return (
             <div
               key={service.id}
-              className="bg-white rounded-[12px] p-6 border border-[#E2DFD7] shadow-sm hover:border-[#D4AF37] transition-all flex flex-col justify-between group relative overflow-hidden"
+              className="bg-white rounded-[12px] overflow-hidden border border-[#E2DFD7] shadow-sm hover:border-[#D4AF37] transition-all flex flex-col justify-between group relative"
             >
-              {/* Large Number Watermark */}
-              <span className="font-heading font-semibold text-3xl text-[#E2DFD7] group-hover:text-[#D4AF37]/40 absolute top-4 right-5 transition-colors select-none">
-                {service.num}
-              </span>
-
               <div>
-                {/* Service Icon */}
-                <div className="w-11 h-11 rounded-[8px] bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] group-hover:bg-[#171717] group-hover:text-[#D4AF37] flex items-center justify-center mb-5 transition-colors">
-                  {serviceIcons[service.iconName] || <Shield className="w-5 h-5" />}
+                <div className="relative h-36 overflow-hidden">
+                  <img
+                    src={cardImg}
+                    alt={service.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/60 via-[#171717]/15 to-transparent" />
+                  <div className="absolute top-3 left-3 w-9 h-9 rounded-[8px] bg-white/95 border border-[#D4AF37]/40 text-[#171717] flex items-center justify-center shadow-xs">
+                    {serviceIcons[service.iconName] || <Shield className="w-4 h-4" />}
+                  </div>
+                  <span className="font-heading font-semibold text-xl text-white/90 absolute top-3 right-4 select-none">
+                    {service.num}
+                  </span>
+                  <span className="absolute bottom-2.5 left-3 text-[10px] font-semibold uppercase tracking-wider text-[#171717] bg-white/95 px-2.5 py-0.5 rounded-full">
+                    {service.tag}
+                  </span>
                 </div>
 
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#171717] bg-[#F5F3EE] border border-[#E2DFD7] px-2.5 py-1 rounded-[8px] mb-2.5 inline-block">
-                  {service.tag}
-                </span>
+                <div className="p-5">
+                  <h3 className="text-lg font-medium text-[#171717] mb-2">
+                    {service.title}
+                  </h3>
 
-                <h3 className="text-lg font-medium text-[#171717] mb-2 pr-6">
-                  {service.title}
-                </h3>
-
-                <p className="text-sm text-[#555555] leading-relaxed mb-6 line-clamp-3">
-                  {service.description}
-                </p>
+                  <p className="text-sm text-[#555555] leading-relaxed line-clamp-3">
+                    {service.description}
+                  </p>
+                </div>
               </div>
 
               {/* Card Action */}
-              <button
-                onClick={() => setSelectedService(service)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#171717] hover:text-[#F47721] pt-3 border-t border-[#E2DFD7] transition-colors w-full justify-between"
-              >
-                <span>Explore Technical Scope</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              <div className="px-5 pb-5">
+                <button
+                  onClick={() => setSelectedService(service)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#171717] hover:text-[#F47721] pt-3 border-t border-[#E2DFD7] transition-colors w-full justify-between"
+                >
+                  <span>Explore Technical Scope</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+              </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
