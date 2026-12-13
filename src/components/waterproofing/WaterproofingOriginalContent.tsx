@@ -2,15 +2,11 @@
 
 import React, { useEffect, useState } from 'react';
 import { useConsultation } from '@/components/layout/SiteShell';
-import LeakageInspector from '@/components/diagnostic/LeakageInspector';
-import ServicesGrid from '@/components/services/ServicesGrid';
-import WaterproofingEstimator from '@/components/calculator/WaterproofingEstimator';
 import ProcessTimeline from '@/components/process/ProcessTimeline';
 import ProjectsGallery from '@/components/projects/ProjectsGallery';
 import QualitySafetySection from '@/components/home/QualitySafetySection';
 import FAQAccordion from '@/components/faq/FAQAccordion';
 import { COMPANY_INFO } from '@/lib/data';
-import PartnerBrandLogos from '@/components/ui/PartnerBrandLogos';
 import {
   MessageCircle,
   ArrowDown,
@@ -26,7 +22,6 @@ import {
   Wind,
   ShieldCheck,
   CheckCircle2,
-  Calculator,
   Store,
   Package,
 } from 'lucide-react';
@@ -54,41 +49,6 @@ const HERO_SLIDES = [
   },
 ];
 
-const PROTECTION_ENVIRONMENTS = [
-  {
-    zone: 'Terrace & Flat Roofs',
-    title: 'Multi-Layer Elastomeric & Fiber-Mesh Membranes',
-    desc: 'Seamless UV-reflective and high-elongation liquid barriers engineered for intense Guntur heat cycles and heavy monsoon ponding.',
-    image: '/images/waterproofing/terrace-cool-roof.jpg',
-    specs: ['Angle fillet coving', '300%+ crack bridging', '72-hr ponding verified'],
-    warranty: 'Up to 10-Yr Warranty',
-  },
-  {
-    zone: 'Bathrooms & Wet Zones',
-    title: 'Sunken Slab 2K Flexible Waterproofing',
-    desc: 'Non-destructive pressure checking, pipe collar sealing, and dual-coat flexible cementitious membranes beneath every tile layer.',
-    image: '/images/waterproofing/bathroom-wet-area.jpg',
-    specs: ['Pipe sleeve sealing', 'Epoxy tile grouting', 'Zero lower-floor drip'],
-    warranty: 'Zero-Leak Wet Areas',
-  },
-  {
-    zone: 'Basements & Tanks',
-    title: 'Hydrostatic & Crystalline Substructure Armor',
-    desc: 'Arrest groundwater seepage, construction joint leaks, and overhead/sump tank water loss using PU injection and crystalline slurry.',
-    image: '/images/waterproofing/basement-retaining.jpg',
-    specs: ['PU resin crack grouting', 'Food-grade tank coat', 'Negative-side barrier'],
-    warranty: 'Heavy Substructure Defense',
-  },
-  {
-    zone: 'Exterior Walls & Facades',
-    title: 'Weatherproof Breathable Facade Shields',
-    desc: 'Prevent wind-driven rain ingress, dampness patches, and exterior paint blistering while preserving masonry breathability.',
-    image: '/images/waterproofing/exterior-facade.jpg',
-    specs: ['Elastomeric bridging coat', 'Anti-efflorescence primer', 'Silane water repellent'],
-    warranty: 'UV & Weather Resistant',
-  },
-];
-
 interface WaterproofingProduct {
   name: string;
   desc: string;
@@ -103,84 +63,84 @@ const DR_FIXIT_PRODUCTS: WaterproofingProduct[] = [
     desc: 'Integral liquid waterproofing admixture for concrete, plaster, and cement mortar to eliminate dampness from within.',
     category: 'Integral Admixture',
     packs: '200ml · 1L · 5L · 20L · 50L',
-    image: '/images/waterproofing/shop-showroom.jpg',
+    image: '/images/waterproofing/products/liquid-admixtures.jpg',
   },
   {
     name: 'Dr. Fixit Pidicrete URP',
     desc: 'Multipurpose SBR latex polymer for waterproofing slurry, concrete repair, cold-joint bonding, and spall screeds.',
     category: 'SBR Latex & Bonding',
     packs: '500g · 1kg · 5kg · 20kg',
-    image: '/images/waterproofing/roof-membrane-application.jpg',
+    image: '/images/waterproofing/products/liquid-admixtures.jpg',
   },
   {
     name: 'Dr. Fixit Roofseal & Roofseal Classic',
     desc: 'PU-acrylic hybrid elastomeric seamless terrace waterproofing coating with fiber reinforcement & cool-roof IR reflectivity.',
     category: 'Terrace & Roof Membrane',
     packs: '4L · 10L · 20L',
-    image: '/images/waterproofing/terrace-cool-roof.jpg',
+    image: '/images/waterproofing/products/coating-drums.jpg',
   },
   {
     name: 'Dr. Fixit Newcoat / Newcoat Ezee',
     desc: 'Heavy-duty fiber-reinforced elastomeric waterproofing coating engineered to bridge terrace & roof cracks up to 2mm.',
     category: 'Crack-Bridging Roof Coat',
     packs: '4L · 10L · 20L',
-    image: '/images/waterproofing/roof-membrane-application.jpg',
+    image: '/images/waterproofing/products/coating-drums.jpg',
   },
   {
     name: 'Dr. Fixit Pidifin 2K',
     desc: 'Two-component flexible acrylic cementitious waterproof coating ideal for sunken bathrooms, kitchens, balconies & water tanks.',
     category: '2K Bathroom & Tank Coat',
     packs: '3kg · 15kg · 30kg Set',
-    image: '/images/waterproofing/bathroom-wet-area.jpg',
+    image: '/images/waterproofing/products/coating-drums.jpg',
   },
   {
     name: 'Dr. Fixit Fastflex',
     desc: 'High-build two-component elastomeric polymer-modified cementitious coating for wet zones, podiums & sunken slabs.',
     category: 'Heavy Wet-Zone 2K',
     packs: '12kg · 48kg Combi Pack',
-    image: '/images/waterproofing/bathroom-wet-area.jpg',
+    image: '/images/waterproofing/products/industrial-pails-bags.jpg',
   },
   {
     name: 'Dr. Fixit Raincoat Classic & Neo',
     desc: 'High-elongation breathable elastomeric exterior wall waterproofing system protecting facades against wind-driven monsoon rain.',
     category: 'Exterior Wall Shield',
     packs: '1L · 4L · 10L · 20L',
-    image: '/images/waterproofing/exterior-facade.jpg',
+    image: '/images/waterproofing/products/coating-drums.jpg',
   },
   {
     name: 'Dr. Fixit Primeseal',
     desc: 'Deep-penetrating acrylic waterproofing primer that seals porous plaster & screed prior to Raincoat or Roofseal topcoats.',
     category: 'Penetrating Primer',
     packs: '1L · 4L · 10L · 20L',
-    image: '/images/waterproofing/moisture-inspection.jpg',
+    image: '/images/waterproofing/products/liquid-admixtures.jpg',
   },
   {
     name: 'Dr. Fixit Dampguard Classic',
     desc: 'Two-component water-based epoxy internal dampness & efflorescence barrier designed to stop rising damp & paint peeling.',
     category: 'Internal Damp Barrier',
     packs: '1kg · 4kg · 10kg',
-    image: '/images/waterproofing/exterior-facade.jpg',
+    image: '/images/waterproofing/products/industrial-pails-bags.jpg',
   },
   {
     name: 'Dr. Fixit Bitufix',
     desc: 'Cold-applied rubberized bitumen waterproofing emulsion for below-ground foundations, retaining walls & footings.',
     category: 'Bituminous Foundation',
     packs: '20L · 200L Drum',
-    image: '/images/waterproofing/basement-retaining.jpg',
+    image: '/images/waterproofing/products/membranes-sealants.jpg',
   },
   {
     name: 'Dr. Fixit Crack-X Shrinkfree / Paste',
     desc: 'Ready-to-use non-shrink elastomeric polymer crack filler paste for sealing wall, parapet & terrace screed fissures.',
     category: 'Crack Filling Compound',
     packs: '500g · 1kg · 5kg',
-    image: '/images/waterproofing/moisture-inspection.jpg',
+    image: '/images/waterproofing/products/membranes-sealants.jpg',
   },
   {
     name: 'Dr. Fixit Torchshield APP Membrane',
     desc: 'Prefabricated 3mm & 4mm SBS/APP plastomeric torch-on waterproofing roll sheet for large commercial roofs & basements.',
     category: 'APP Sheet Membrane',
     packs: '1m x 10m Roll',
-    image: '/images/waterproofing/basement-retaining.jpg',
+    image: '/images/waterproofing/products/membranes-sealants.jpg',
   },
 ];
 
@@ -190,84 +150,84 @@ const FOSROC_PRODUCTS: WaterproofingProduct[] = [
     desc: 'Integral liquid waterproofing admixture reducing permeability in RCC roofs, slabs, columns, beams, and cement plaster.',
     category: 'Integral Admixture',
     packs: '200ml · 1L · 5L · 20L · 200L',
-    image: '/images/waterproofing/shop-showroom.jpg',
+    image: '/images/waterproofing/products/liquid-admixtures.jpg',
   },
   {
     name: 'Fosroc Brushbond RFX / FX',
     desc: 'High-performance two-component flexible elastomeric cementitious waterproofing slurry for roofs, bathrooms & retaining slabs.',
     category: '2K Elastomeric Slurry',
     packs: '4.5kg · 23kg Pack',
-    image: '/images/waterproofing/bathroom-wet-area.jpg',
+    image: '/images/waterproofing/products/industrial-pails-bags.jpg',
   },
   {
     name: 'Fosroc Brushbond TGP',
     desc: 'Deep crystalline capillary waterproofing system that crystallizes inside concrete pores to resist high hydrostatic water pressure.',
     category: 'Crystalline Waterproofing',
     packs: '25kg Bag',
-    image: '/images/waterproofing/basement-retaining.jpg',
+    image: '/images/waterproofing/products/industrial-pails-bags.jpg',
   },
   {
     name: 'Fosroc Nitoproof 600',
     desc: 'Single-component pitch-free elastomeric polyurethane liquid waterproofing membrane for terraces, podiums & wet decks.',
     category: 'PU Liquid Membrane',
     packs: '20L Pail',
-    image: '/images/waterproofing/terrace-cool-roof.jpg',
+    image: '/images/waterproofing/products/coating-drums.jpg',
   },
   {
     name: 'Fosroc Nitoproof 10 / 30',
     desc: 'Liquid applied protective bituminous emulsion & vapour barrier for underground retaining walls, footings & substructures.',
     category: 'Bituminous Membrane',
     packs: '20L · 200L Drum',
-    image: '/images/waterproofing/basement-retaining.jpg',
+    image: '/images/waterproofing/products/membranes-sealants.jpg',
   },
   {
     name: 'Fosroc Nitocote CM210',
     desc: 'Potable water safe flexible elastomeric cementitious coating certified for drinking water storage tanks & concrete sumps.',
     category: 'Potable Tank Coating',
     packs: '23kg Combi Pack',
-    image: '/images/waterproofing/basement-retaining.jpg',
+    image: '/images/waterproofing/products/industrial-pails-bags.jpg',
   },
   {
     name: 'Fosroc Dekguard S / Elastic',
     desc: 'Anti-carbonation, UV-resistant & chloride-blocking elastomeric protective exterior coating for concrete facades.',
     category: 'Facade Protective Armor',
     packs: '20L Pail',
-    image: '/images/waterproofing/exterior-facade.jpg',
+    image: '/images/waterproofing/products/coating-drums.jpg',
   },
   {
     name: 'Fosroc Renderoc S2 / Plug',
     desc: 'Polymer-modified structural concrete repair mortar & rapid-setting Renderoc Plug to arrest active gushing leaks in seconds.',
     category: 'Structural Repair & Plug',
     packs: '5kg · 25kg Bag',
-    image: '/images/waterproofing/moisture-inspection.jpg',
+    image: '/images/waterproofing/products/industrial-pails-bags.jpg',
   },
   {
     name: 'Fosroc Nitoseal PU40',
     desc: 'High-movement one-part polyurethane elastomeric joint sealant for structural expansion joints, parapets & coping seams.',
     category: 'Expansion Joint Sealant',
     packs: '600ml Sausage',
-    image: '/images/waterproofing/roof-membrane-application.jpg',
+    image: '/images/waterproofing/products/membranes-sealants.jpg',
   },
   {
     name: 'Fosroc Proofex Engage / Torchseal',
     desc: 'Heavy-duty pre-applied mechanical bond & torch-on waterproofing sheet membranes for deep basements & lift pits.',
     category: 'Substructure Sheet Membrane',
     packs: '1m x 10m Roll',
-    image: '/images/waterproofing/basement-retaining.jpg',
+    image: '/images/waterproofing/products/membranes-sealants.jpg',
   },
   {
     name: 'Fosroc Conbextra GP2',
     desc: 'Non-shrink free-flow cementitious precision grout for bathroom pipe sleeves, core cuts, and heavy machinery bases.',
     category: 'Non-Shrink Grouting',
     packs: '25kg Bag',
-    image: '/images/waterproofing/bathroom-wet-area.jpg',
+    image: '/images/waterproofing/products/industrial-pails-bags.jpg',
   },
   {
     name: 'Fosroc Nitobond SBR / EP',
     desc: 'SBR polymer latex & two-part epoxy concrete bonding agents for zero-leak cold-joint & structural screeds.',
     category: 'Bonding Agent',
     packs: '1L · 5L · 20L',
-    image: '/images/waterproofing/shop-showroom.jpg',
+    image: '/images/waterproofing/products/liquid-admixtures.jpg',
   },
 ];
 
@@ -277,28 +237,28 @@ const MYK_PRODUCTS: WaterproofingProduct[] = [
     desc: 'Two-component flexible cementitious waterproofing slurry for bathrooms, terraces & overhead water tanks.',
     category: '2K Cementitious',
     packs: '15kg · 30kg Set',
-    image: '/images/waterproofing/bathroom-wet-area.jpg',
+    image: '/images/waterproofing/products/coating-drums.jpg',
   },
   {
     name: 'MYK Arment ArmGrout HSR / PU',
     desc: 'High-strength non-shrink structural grout & polyurethane injection resin for active basement water gushers.',
     category: 'Injection & Grouting',
     packs: '10kg · 25kg',
-    image: '/images/waterproofing/basement-retaining.jpg',
+    image: '/images/waterproofing/products/industrial-pails-bags.jpg',
   },
   {
     name: 'MYK Arment Latex SBR 45',
     desc: 'Styrene-butadiene polymer bonding and waterproof mortar admixture for sunken slabs & spall repairs.',
     category: 'SBR Admixture',
     packs: '1L · 5L · 20L',
-    image: '/images/waterproofing/roof-membrane-application.jpg',
+    image: '/images/waterproofing/products/liquid-admixtures.jpg',
   },
   {
     name: 'MYK Arment TileFix & Epoxy Grout',
     desc: 'Polymer-modified water-resistant tile adhesives and stain-proof 2-part epoxy grouts for zero-seepage bathrooms.',
     category: 'Waterproof Tile & Grout',
     packs: '5kg · 20kg',
-    image: '/images/waterproofing/bathroom-wet-area.jpg',
+    image: '/images/waterproofing/products/membranes-sealants.jpg',
   },
 ];
 
@@ -418,20 +378,19 @@ export default function WaterproofingOriginalContent() {
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3.5 justify-center">
-              <a
-                href="#estimator"
+              <button
+                onClick={() => openConsultation('Roof Waterproofing Estimate')}
                 className="inline-flex items-center gap-2 bg-gradient-to-r from-[#D96B27] to-[#B84B1D] hover:brightness-105 text-white px-8 py-3.5 rounded-[10px] font-semibold text-[15px] shadow-[0_6px_22px_rgba(184,75,29,0.45)] transition-all"
               >
-                <Calculator className="w-4 h-4" />
                 <span>Get an Estimate</span>
-              </a>
-              <button
-                onClick={() => openConsultation('Roof Waterproofing')}
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#E8C962] to-[#C89F2B] hover:brightness-105 text-[#171717] px-7 py-3.5 rounded-[10px] font-semibold text-[15px] shadow-sm transition-all"
-              >
-                <span>Request Site Audit</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
+              <a
+                href="#problems"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#E8C962] to-[#C89F2B] hover:brightness-105 text-[#171717] px-7 py-3.5 rounded-[10px] font-semibold text-[15px] shadow-sm transition-all"
+              >
+                <span>Explore Solutions</span>
+              </a>
               <a
                 href="#products"
                 className="inline-flex items-center gap-2 bg-white/95 hover:bg-white text-[#171717] border border-white/60 px-7 py-3.5 rounded-[10px] font-semibold text-[15px] shadow-sm transition-all"
@@ -529,81 +488,11 @@ export default function WaterproofingOriginalContent() {
         </div>
       </section>
 
-      {/* 3. Visual Showcase: Engineered Protection by Zone */}
-      <section className="py-12 sm:py-14 bg-white border-t border-[#E2DFD7] relative" id="environments">
-        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-            <div className="max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B84B1D] mb-2 block">
-                Visual Systems Gallery
-              </span>
-              <h2 className="text-3xl sm:text-[40px] font-semibold text-[#171717] leading-[1.15]">
-                Complete Protection Across Every Building Zone
-              </h2>
-            </div>
-            <p className="text-sm sm:text-base text-[#555555] max-w-md">
-              Real-world waterproofing assemblies engineered for roofs, sunken bathrooms, basements, and exterior facades.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {PROTECTION_ENVIRONMENTS.map((env) => (
-              <div
-                key={env.zone}
-                onClick={() => openConsultation(env.zone)}
-                className="bg-[#F5F3EE] rounded-[12px] overflow-hidden border border-[#E2DFD7] hover:border-[#D4AF37] shadow-sm transition-all group cursor-pointer flex flex-col"
-              >
-                <div className="relative h-64 sm:h-72 overflow-hidden">
-                  <img
-                    src={env.image}
-                    alt={env.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/75 via-[#171717]/15 to-transparent" />
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider bg-white/90 backdrop-blur-sm text-[#171717] px-3 py-1 rounded-full">
-                      {env.zone}
-                    </span>
-                    <span className="text-[11px] font-semibold bg-[#E8C962] text-[#171717] px-3 py-1 rounded-full">
-                      {env.warranty}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-4 left-5 right-5 text-white">
-                    <h3 className="text-xl sm:text-2xl font-semibold leading-snug">{env.title}</h3>
-                  </div>
-                </div>
-
-                <div className="p-6 flex flex-col justify-between flex-grow">
-                  <p className="text-sm text-[#555555] leading-relaxed mb-5">{env.desc}</p>
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E2DFD7]">
-                    <div className="flex flex-wrap gap-2">
-                      {env.specs.map((spec) => (
-                        <span
-                          key={spec}
-                          className="inline-flex items-center gap-1 text-[11px] font-medium bg-white border border-[#E2DFD7] text-[#171717] px-2.5 py-1 rounded-full"
-                        >
-                          <CheckCircle2 className="w-3 h-3 text-[#D4AF37]" />
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#B84B1D]">
-                      <span>Get Quote</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Authorized Retail Shop & Complete Waterproofing Product Catalog */}
-      <section className="py-12 sm:py-14 bg-[#F5F3EE] relative border-t border-[#E2DFD7]" id="products">
+      {/* 3. Authorized Retail Shop & Complete Waterproofing Product Catalog */}
+      <section className="py-12 sm:py-14 bg-white relative border-t border-[#E2DFD7]" id="products">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           {/* Shop Supply Spotlight Card */}
-          <div className="bg-white rounded-[14px] border border-[#E2DFD7] overflow-hidden shadow-sm mb-10 grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="bg-[#F5F3EE] rounded-[14px] border border-[#E2DFD7] overflow-hidden shadow-sm mb-10 grid grid-cols-1 lg:grid-cols-12 items-center">
             <div className="lg:col-span-5 h-60 lg:h-full relative overflow-hidden">
               <img
                 src="/images/waterproofing/shop-showroom.jpg"
@@ -756,32 +645,16 @@ export default function WaterproofingOriginalContent() {
         </div>
       </section>
 
-      {/* 5. Interactive Building Health & Leakage Diagnostic */}
-      <LeakageInspector onOpenConsultation={(problemTitle) => openConsultation(problemTitle)} />
-
-      {/* 6. Complete 8-Service Waterproofing Scope */}
-      <ServicesGrid onOpenConsultation={(serviceTitle) => openConsultation(serviceTitle)} />
-
-      {/* 7. Interactive Waterproofing & Chemical Cost Estimator */}
-      <WaterproofingEstimator onOpenConsultation={(details) => openConsultation(details)} />
-
-      {/* 8. 7-Step Systematic Execution & Ponding QA */}
+      {/* 4. 7-Step Systematic Execution & Ponding QA */}
       <ProcessTimeline />
 
-      {/* 9. Completed Waterproofing Projects Visual Portfolio */}
+      {/* 5. Completed Waterproofing Projects Visual Portfolio */}
       <ProjectsGallery onOpenConsultation={(projectTitle) => openConsultation(projectTitle)} />
 
-      {/* Trusted Material & Chemical Brand Logos */}
-      <section className="py-12 sm:py-14 bg-white border-t border-[#E2DFD7]">
-        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
-          <PartnerBrandLogos />
-        </div>
-      </section>
-
-      {/* 10. Quality, Safety & Commitment */}
+      {/* 6. Quality, Safety & Commitment */}
       <QualitySafetySection onOpenConsultation={() => openConsultation('Roof Waterproofing')} />
 
-      {/* 11. Frequently Asked Questions */}
+      {/* 7. Frequently Asked Questions */}
       <FAQAccordion />
     </>
   );
