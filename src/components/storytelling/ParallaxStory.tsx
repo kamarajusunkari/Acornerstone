@@ -8,7 +8,7 @@ export default function ParallaxStory() {
 
   return (
     <section id="storytelling" className="py-24 bg-white border-y border-[#E2DFD7] relative overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">

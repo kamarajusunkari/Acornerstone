@@ -29,7 +29,7 @@ export default function ProjectsGallery({ onOpenConsultation }: ProjectsGalleryP
 
   return (
     <section id="projects" className="py-24 bg-white relative">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
@@ -50,9 +50,9 @@ export default function ProjectsGallery({ onOpenConsultation }: ProjectsGalleryP
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-[8px] text-xs font-semibold transition-colors ${
+              className={`px-4 py-2 rounded-[8px] text-xs font-semibold transition-all ${
                 selectedCategory === cat
-                  ? 'bg-[#171717] text-[#D4AF37]'
+                  ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] shadow-xs'
                   : 'bg-[#F5F3EE] text-[#555555] border border-[#E2DFD7] hover:border-[#D4AF37]'
               }`}
             >
@@ -63,24 +63,40 @@ export default function ProjectsGallery({ onOpenConsultation }: ProjectsGalleryP
 
         {/* Projects Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((proj) => (
+          {filteredProjects.map((proj, idx) => {
+            const projectImages = [
+              '/images/waterproofing/terrace-cool-roof.jpg',
+              '/images/waterproofing/basement-retaining.jpg',
+              '/images/waterproofing/bathroom-wet-area.jpg',
+              '/images/waterproofing/basement-retaining.jpg',
+              '/images/waterproofing/exterior-facade.jpg',
+              '/images/waterproofing/exterior-facade.jpg',
+            ];
+            const cardImage = projectImages[idx % projectImages.length];
+            return (
             <div
               key={proj.id}
               className="bg-[#F5F3EE] rounded-[12px] border border-[#E2DFD7] overflow-hidden shadow-sm hover:border-[#D4AF37] transition-all flex flex-col justify-between group"
             >
               <div>
-                {/* Visual Header */}
-                <div className="h-40 bg-[#171717] p-6 text-white flex flex-col justify-between">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-semibold uppercase tracking-widest bg-white/10 px-3 py-1 rounded-[8px]">
+                {/* Visual Header with Photo */}
+                <div className="relative h-48 overflow-hidden bg-[#171717] p-5 text-white flex flex-col justify-between">
+                  <img
+                    src={cardImage}
+                    alt={proj.title}
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-[#171717]/30 to-[#171717]/40" />
+                  <div className="relative z-10 flex items-center justify-between">
+                    <span className="text-[10px] font-semibold uppercase tracking-widest bg-white/20 backdrop-blur-md border border-white/25 px-3 py-1 rounded-full">
                       {proj.category}
                     </span>
-                    <span className="text-xs font-semibold text-[#D4AF37]">
+                    <span className="text-xs font-semibold bg-white/90 text-[#171717] px-2.5 py-0.5 rounded-full">
                       {proj.areaSqFt.toLocaleString()} Sq.Ft.
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-xs text-[#CCCCCC]">
+                  <div className="relative z-10 flex items-center gap-1.5 text-xs text-white/95 font-medium">
                     <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
                     <span>{proj.location}</span>
                   </div>
@@ -120,7 +136,8 @@ export default function ProjectsGallery({ onOpenConsultation }: ProjectsGalleryP
                 </button>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

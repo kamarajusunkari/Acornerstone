@@ -20,7 +20,7 @@ export default function FAQAccordion() {
 
   return (
     <section id="faq" className="py-24 bg-white relative">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Sticky Header + Search */}
           <div className="lg:col-span-4">
@@ -70,7 +70,7 @@ export default function FAQAccordion() {
                     </span>
                     <div
                       className={`w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0 transition-transform duration-300 ${
-                        isOpen ? 'bg-[#171717] text-[#D4AF37] rotate-180' : 'bg-[#F5F3EE] text-[#171717]'
+                        isOpen ? 'bg-gradient-to-br from-[#E8C962] to-[#C89F2B] text-[#171717] rotate-180' : 'bg-[#F5F3EE] text-[#171717]'
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />

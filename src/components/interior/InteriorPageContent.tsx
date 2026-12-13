@@ -231,9 +231,9 @@ export default function InteriorPageContent() {
         {/* Lighter translucent mask so interior photography remains rich & visible */}
         <div className="absolute inset-0 bg-gradient-to-r from-[#171717]/45 via-[#171717]/22 to-[#171717]/10" />
 
-        <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 w-full">
+        <div className="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Editorial Copy — Second on Mobile, First on Desktop */}
+            {/* Editorial Copy â€” Second on Mobile, First on Desktop */}
             <div className="lg:col-span-7 text-white order-2 lg:order-1">
               <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-white/95 text-xs font-medium uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-6">
                 <Sparkles className="w-3.5 h-3.5 text-white/90" />
@@ -246,7 +246,7 @@ export default function InteriorPageContent() {
               </h1>
 
               <p className="text-base sm:text-lg text-white/95 max-w-2xl leading-relaxed mb-8 drop-shadow-[0_1px_10px_rgba(0,0,0,0.4)]">
-                Bespoke modular kitchens, custom wardrobes, architectural ceilings, and full-home turnkey execution — engineered over damp-proof foundations with a 10-year warranty.
+                Bespoke modular kitchens, custom wardrobes, architectural ceilings, and full-home turnkey execution â€” engineered over damp-proof foundations with a 10-year warranty.
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -266,7 +266,7 @@ export default function InteriorPageContent() {
               </div>
             </div>
 
-            {/* Clean Premium Floating Lead Form Card — First on Mobile, Right on Desktop */}
+            {/* Clean Premium Floating Lead Form Card â€” First on Mobile, Right on Desktop */}
             <div className="lg:col-span-5 order-1 lg:order-2">
               <div className="bg-white/95 backdrop-blur-md rounded-[12px] p-6 sm:p-8 shadow-[0_24px_60px_-12px_rgba(23,23,23,0.28)] border border-white/70 text-[#171717]">
                 {heroSubmitted ? (
@@ -419,7 +419,7 @@ export default function InteriorPageContent() {
 
       {/* 2. TRUST & GUARANTEE STRIP */}
       <section className="bg-[#F5F3EE] border-b border-[#E2DFD7] py-9">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               { icon: Clock, title: '45-Day Move-In*', sub: 'Guaranteed turnkey delivery' },
@@ -445,7 +445,7 @@ export default function InteriorPageContent() {
 
       {/* 3. ONE-STOP SHOP FOR ALL THINGS INTERIORS */}
       <section id="services" className="py-24 bg-white">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
               What We Offer
@@ -454,7 +454,7 @@ export default function InteriorPageContent() {
               One-stop shop for all things interiors
             </h2>
             <p className="text-base text-[#555555] leading-relaxed">
-              Be it end-to-end interiors, modular kitchens, or damp-proof renovations — we design and execute everything under one roof.
+              Be it end-to-end interiors, modular kitchens, or damp-proof renovations â€” we design and execute everything under one roof.
             </p>
           </div>
 
@@ -498,7 +498,7 @@ export default function InteriorPageContent() {
 
       {/* 4. INSPIRATION FOR HOME INTERIOR DESIGNS */}
       <section id="inspirations" className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
@@ -586,7 +586,7 @@ export default function InteriorPageContent() {
 
       {/* 5. 3-TAB INTERACTIVE PRICE CALCULATOR */}
       <section id="estimator" className="py-24 bg-white">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.15em] px-4 py-1.5 rounded-[8px] mb-4">
               <Calculator className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -877,7 +877,7 @@ export default function InteriorPageContent() {
                   Estimated Interior Investment
                 </span>
                 <div className="font-heading font-semibold text-3xl sm:text-4xl text-white mb-2">
-                  ₹{(calcMin / 100000).toFixed(2)}L &ndash; ₹{(calcMax / 100000).toFixed(2)}L
+                  â‚¹{(calcMin / 100000).toFixed(2)}L &ndash; â‚¹{(calcMax / 100000).toFixed(2)}L
                 </div>
                 <p className="text-xs text-[#CCCCCC] mb-6 leading-relaxed">{calcSummary}</p>
 
@@ -909,7 +909,7 @@ export default function InteriorPageContent() {
               <button
                 onClick={() =>
                   openConsultation(
-                    `Interior Estimate: ${calcSummary} — ₹${calcMin.toLocaleString('en-IN')}–₹${calcMax.toLocaleString('en-IN')}`
+                    `Interior Estimate: ${calcSummary} â€” â‚¹${calcMin.toLocaleString('en-IN')}â€“â‚¹${calcMax.toLocaleString('en-IN')}`
                   )
                 }
                 className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#F47721] via-[#DF5D1C] to-[#B84116] hover:brightness-105 text-white font-semibold text-[15px] py-3.5 rounded-[10px] shadow-[0_6px_20px_rgba(212,85,27,0.4)] transition-all"
@@ -924,7 +924,7 @@ export default function InteriorPageContent() {
 
       {/* 6. HOW IT WORKS */}
       <section className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
               How It Works
@@ -977,7 +977,7 @@ export default function InteriorPageContent() {
 
       {/* 7. SPECIALIZED INTERIOR CAPABILITIES */}
       <section className="py-24 bg-white">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
               Technical Craftsmanship
@@ -1022,9 +1022,9 @@ export default function InteriorPageContent() {
         </div>
       </section>
 
-      {/* 8. HOMES DELIVERED — REAL HOME TOURS */}
+      {/* 8. HOMES DELIVERED â€” REAL HOME TOURS */}
       <section id="projects" className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
               Real Home Tours
@@ -1112,7 +1112,7 @@ export default function InteriorPageContent() {
 
       {/* 9. TRUSTED BRANDS & TESTIMONIALS */}
       <section className="py-24 bg-white">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="mb-20 text-center">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#555555] block mb-6">
               Trusted Material, Hardware &amp; Waterproofing Partners
@@ -1166,7 +1166,7 @@ export default function InteriorPageContent() {
 
       {/* 10. INTERIOR FAQS */}
       <section className="py-24 bg-[#F5F3EE] border-t border-[#E2DFD7]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4">
               <div className="inline-flex items-center gap-2 bg-white border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.15em] px-3.5 py-1.5 rounded-[8px] mb-4">

@@ -17,7 +17,7 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
   const [isCalculating, setIsCalculating] = useState<boolean>(false);
 
   const [result, setResult] = useState<EstimationResult>({
-    estimatedCostRange: { min: 65000, max: 81000, currency: 'INR (₹)' },
+    estimatedCostRange: { min: 65000, max: 81000, currency: 'INR (â‚¹)' },
     recommendedLayers: [
       { layerName: '01. Substrate Conditioning & Primer', chemicalSystem: 'Penetrating Acrylic Primer', coveragePerSqFt: '0.12 kg / sq.ft' },
       { layerName: '02. Crack Sealing & Joint Fillet', chemicalSystem: 'Polyurethane Elastomeric Joint Mastic', coveragePerSqFt: '100% of all fissures' },
@@ -68,11 +68,11 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
   }, [areaType, squareFeet, structureAge, leakageSeverity, brandPreference]);
 
   return (
-    <section id="estimator" className="py-24 bg-[#F5F3EE] relative">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+    <section id="estimator" className="py-24 bg-white border-t border-[#E2DFD7] relative">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 bg-white border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
+          <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
             <Calculator className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>Instant Technical &amp; Cost Estimation</span>
           </div>
@@ -100,9 +100,9 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
                       key={zone}
                       type="button"
                       onClick={() => setAreaType(zone)}
-                      className={`p-3 rounded-[8px] border text-xs font-semibold transition-colors text-center ${
+                      className={`p-3 rounded-[8px] border text-xs font-semibold transition-all text-center ${
                         areaType === zone
-                          ? 'bg-[#171717] text-[#D4AF37] border-[#171717]'
+                          ? 'bg-gradient-to-r from-[#F47721] to-[#B84116] text-white border-transparent shadow-xs'
                           : 'bg-[#F5F3EE] text-[#171717] border-[#E2DFD7] hover:border-[#D4AF37]'
                       }`}
                     >
@@ -184,9 +184,9 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
                       key={brand}
                       type="button"
                       onClick={() => setBrandPreference(brand)}
-                      className={`p-2.5 rounded-[8px] border text-xs font-medium transition-colors text-center ${
+                      className={`p-2.5 rounded-[8px] border text-xs font-medium transition-all text-center ${
                         brandPreference === brand
-                          ? 'bg-[#171717] text-[#D4AF37] border-[#171717]'
+                          ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] border-[#B89026] font-semibold'
                           : 'bg-[#F5F3EE] text-[#555555] border-[#E2DFD7] hover:border-[#D4AF37]'
                       }`}
                     >
@@ -221,7 +221,7 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
                   Estimated Turnkey Investment Range:
                 </span>
                 <div className="font-heading font-semibold text-3xl sm:text-4xl text-white">
-                  ₹{result.estimatedCostRange.min.toLocaleString()} &ndash; ₹{result.estimatedCostRange.max.toLocaleString()}
+                  â‚¹{result.estimatedCostRange.min.toLocaleString()} &ndash; â‚¹{result.estimatedCostRange.max.toLocaleString()}
                 </div>
                 <div className="flex items-center gap-4 mt-3 pt-3 border-t border-white/10 text-xs text-[#CCCCCC]">
                   <span className="flex items-center gap-1">
@@ -266,7 +266,7 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
               <button
                 onClick={() =>
                   onOpenConsultation(
-                    `Estimator Quotation: ${areaType} (${squareFeet} sq.ft) - Approx ₹${result.estimatedCostRange.min.toLocaleString()} to ₹${result.estimatedCostRange.max.toLocaleString()}`
+                    `Estimator Quotation: ${areaType} (${squareFeet} sq.ft) - Approx â‚¹${result.estimatedCostRange.min.toLocaleString()} to â‚¹${result.estimatedCostRange.max.toLocaleString()}`
                   )
                 }
                 className="w-full flex items-center justify-center gap-2 bg-[#F47721] hover:bg-[#d96312] text-white font-semibold text-[15px] py-3.5 rounded-[10px] transition-colors"

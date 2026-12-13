@@ -9,7 +9,7 @@ export default function ProcessTimeline() {
 
   return (
     <section className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7] relative">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 bg-white border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
@@ -32,9 +32,9 @@ export default function ProcessTimeline() {
               <button
                 key={step.step}
                 onClick={() => setActiveStepIndex(idx)}
-                className={`text-left p-4 rounded-[12px] border transition-colors flex flex-col justify-between ${
+                className={`text-left p-4 rounded-[12px] border transition-all flex flex-col justify-between ${
                   isActive
-                    ? 'bg-[#171717] text-white border-[#171717]'
+                    ? 'bg-gradient-to-br from-[#FFFDF7] via-[#FAF0D2] to-[#EFE0B0] text-[#171717] border-[#D4AF37] shadow-sm'
                     : 'bg-white text-[#171717] border-[#E2DFD7] hover:border-[#D4AF37]'
                 }`}
               >
@@ -42,17 +42,17 @@ export default function ProcessTimeline() {
                   <div className="flex items-center justify-between mb-3">
                     <span
                       className={`font-heading font-semibold text-xs px-2.5 py-0.5 rounded-[8px] ${
-                        isActive ? 'bg-[#D4AF37] text-[#171717]' : 'bg-[#F5F3EE] text-[#171717] border border-[#E2DFD7]'
+                        isActive ? 'bg-gradient-to-r from-[#F47721] to-[#B84116] text-white' : 'bg-[#F5F3EE] text-[#171717] border border-[#E2DFD7]'
                       }`}
                     >
                       {step.step}
                     </span>
                   </div>
-                  <h3 className={`font-heading font-medium text-xs sm:text-sm leading-snug mb-1 ${isActive ? 'text-white' : 'text-[#171717]'}`}>
+                  <h3 className="font-heading font-medium text-xs sm:text-sm leading-snug mb-1 text-[#171717]">
                     {step.title}
                   </h3>
                 </div>
-                <span className={`text-[10px] mt-2 line-clamp-2 ${isActive ? 'text-[#CCCCCC]' : 'text-[#555555]'}`}>
+                <span className="text-[10px] mt-2 line-clamp-2 text-[#555555]">
                   {step.description}
                 </span>
               </button>

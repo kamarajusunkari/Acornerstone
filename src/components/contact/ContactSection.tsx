@@ -56,7 +56,7 @@ export default function ContactSection({ onOpenConsultation, defaultService }: C
 
   return (
     <section id="contact" className="py-24 bg-[#F5F3EE] border-t border-[#E2DFD7] relative">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Shaded Luxury CTA Banner */}
         <div className="bg-gradient-to-br from-[#231F1D] via-[#171717] to-[#2B211B] text-white rounded-[12px] p-8 sm:p-14 border border-[#D4AF37]/30 shadow-[0_14px_40px_rgba(23,23,23,0.12)] mb-12">
           <div className="max-w-3xl">

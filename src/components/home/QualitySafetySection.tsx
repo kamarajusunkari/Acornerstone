@@ -20,7 +20,7 @@ interface QualitySafetyProps {
 export default function QualitySafetySection({ onOpenConsultation }: QualitySafetyProps) {
   return (
     <section className="py-24 bg-[#F5F3EE] border-t border-[#E2DFD7] relative overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Quality & Safety Card */}
           <div className="lg:col-span-6">

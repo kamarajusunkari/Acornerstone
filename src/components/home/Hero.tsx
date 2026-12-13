@@ -12,7 +12,7 @@ interface HeroProps {
 export default function Hero({ onOpenConsultation }: HeroProps) {
   return (
     <section id="hero" className="relative min-h-[90vh] pt-28 pb-16 lg:py-32 flex items-center bg-[#F5F3EE] overflow-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 w-full">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           {/* Left Hero Content */}
           <div className="lg:col-span-6 flex flex-col justify-center">

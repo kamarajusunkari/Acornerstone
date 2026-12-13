@@ -52,11 +52,11 @@ export default function LeakageInspector({ onOpenConsultation }: LeakageInspecto
   };
 
   return (
-    <section id="diagnostic" className="py-24 bg-[#F5F3EE] relative">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+    <section id="diagnostic" className="py-24 bg-white border-t border-[#E2DFD7] relative">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 bg-white border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
+          <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
             <Search className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>Interactive Building Health Audit</span>
           </div>
@@ -84,9 +84,9 @@ export default function LeakageInspector({ onOpenConsultation }: LeakageInspecto
                   <button
                     key={prob.id}
                     onClick={() => handleSelectProblem(prob)}
-                    className={`text-left p-3 rounded-[8px] border text-xs font-medium transition-colors flex items-center justify-between gap-2 ${
+                    className={`text-left p-3 rounded-[8px] border text-xs font-medium transition-all flex items-center justify-between gap-2 ${
                       isSelected
-                        ? 'bg-[#171717] text-[#D4AF37] border-[#171717]'
+                        ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] border-[#B89026] shadow-xs font-semibold'
                         : 'bg-[#F5F3EE] text-[#171717] border-[#E2DFD7] hover:border-[#D4AF37]'
                     }`}
                   >
@@ -94,10 +94,10 @@ export default function LeakageInspector({ onOpenConsultation }: LeakageInspecto
                     <span
                       className={`w-2 h-2 rounded-full shrink-0 ${
                         prob.severity === 'Critical'
-                          ? isSelected ? 'bg-white' : 'bg-red-500'
+                          ? isSelected ? 'bg-[#171717]' : 'bg-red-500'
                           : prob.severity === 'High'
-                          ? isSelected ? 'bg-white' : 'bg-amber-500'
-                          : isSelected ? 'bg-white' : 'bg-blue-500'
+                          ? isSelected ? 'bg-[#171717]' : 'bg-amber-500'
+                          : isSelected ? 'bg-[#171717]' : 'bg-blue-500'
                       }`}
                     />
                   </button>

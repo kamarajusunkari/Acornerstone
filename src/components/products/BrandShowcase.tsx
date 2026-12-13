@@ -11,7 +11,7 @@ interface BrandShowcaseProps {
 export default function BrandShowcase({ onOpenConsultation }: BrandShowcaseProps) {
   return (
     <section id="products" className="py-24 bg-white relative">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-4">
@@ -87,7 +87,7 @@ export default function BrandShowcase({ onOpenConsultation }: BrandShowcaseProps
               {/* Inquiry Action */}
               <button
                 onClick={() => onOpenConsultation(`Inquiry for ${brand.name} Chemical Solutions`)}
-                className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-white bg-[#171717] hover:bg-[#F47721] py-3 rounded-[10px] transition-colors"
+                className="w-full flex items-center justify-center gap-2 text-sm font-semibold text-[#171717] bg-white hover:bg-gradient-to-r hover:from-[#F47721] hover:to-[#B84116] hover:text-white border border-[#D4AF37]/60 hover:border-transparent py-3 rounded-[10px] transition-all"
               >
                 <span>Consult with {brand.name} Formulations</span>
                 <ArrowRight className="w-3.5 h-3.5" />

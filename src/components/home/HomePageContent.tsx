@@ -93,7 +93,7 @@ export default function HomePageContent() {
       >
         <div className="absolute inset-0 bg-[#171717]/75" />
 
-        <div className="relative z-10 max-w-[1400px] mx-auto text-center mt-8 flex flex-col items-center">
+        <div className="relative z-10 max-w-[1500px] mx-auto text-center mt-8 flex flex-col items-center">
           <div className="w-full lg:w-[82%] mx-auto flex flex-col items-center">
             <div className="inline-flex items-center gap-2 bg-[#171717]/80 border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-medium uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-6">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -106,7 +106,7 @@ export default function HomePageContent() {
             </h1>
 
             <p className="mt-2 text-base sm:text-lg text-[#EAE8E3] max-w-3xl mx-auto leading-relaxed">
-              Complete Waterproofing, Moisture-Safe Interiors, and Turnkey Civil Construction Works — built on trust and defined by quality.
+              Complete Waterproofing, Moisture-Safe Interiors, and Turnkey Civil Construction Works â€” built on trust and defined by quality.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
@@ -157,7 +157,7 @@ export default function HomePageContent() {
 
       {/* Three Core Divisions Showcase */}
       <section className="py-24 bg-[#F5F3EE] border-b border-[#E2DFD7] relative">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
               Our Three Core Divisions
@@ -223,7 +223,7 @@ export default function HomePageContent() {
 
       {/* Problems Section */}
       <section className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7] relative" id="problems">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-semibold tracking-[0.16em] text-[#D4AF37] uppercase mb-3 block">
               Identify Your Issue
@@ -257,7 +257,7 @@ export default function HomePageContent() {
 
       {/* 3D Structural Visualizer Showcase */}
       <section className="py-24 bg-white relative">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-3 block">
@@ -297,7 +297,7 @@ export default function HomePageContent() {
 
       {/* Brands & Products Section */}
       <section className="py-24 bg-white border-y border-[#E2DFD7] relative" id="products">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
               Certified Formulations

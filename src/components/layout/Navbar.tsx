@@ -22,7 +22,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
   return (
     <>
       <header className="fixed top-4 left-0 right-0 z-50 transition-all duration-300">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between">
           {/* Brand Logo -> Home */}
           <Link href="/" className="flex items-center p-1" aria-label="Cornerstone Constructions & Solutions Home">
             <img
@@ -32,10 +32,10 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
             />
           </Link>
 
-          {/* Desktop Middle Header — Transparent Glassmorphism */}
+          {/* Desktop Middle Header — Transparent Glassmorphism Curved Pill */}
           <nav
             aria-label="Primary"
-            className="hidden xl:flex items-center gap-1 bg-white/35 backdrop-blur-xl p-1.5 rounded-[12px] border border-white/45 shadow-[0_8px_32px_rgba(23,23,23,0.08)]"
+            className="hidden xl:flex items-center gap-1 bg-white/35 backdrop-blur-xl px-2 py-1.5 rounded-full border border-white/45 shadow-[0_8px_32px_rgba(23,23,23,0.08)]"
           >
             {navLinks.map((link) => {
               const isActive =
@@ -46,9 +46,9 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`text-[15px] font-medium px-5 py-2 rounded-[8px] transition-all ${
+                  className={`text-[15px] font-medium px-6 py-2 rounded-full transition-all ${
                     isActive
-                      ? 'text-[#171717] bg-white/85 shadow-[0_2px_8px_rgba(23,23,23,0.06)] font-semibold'
+                      ? 'text-[#171717] bg-white/90 shadow-[0_2px_8px_rgba(23,23,23,0.06)] font-semibold'
                       : 'text-[#171717]/80 hover:text-[#171717] hover:bg-white/40'
                   }`}
                 >
@@ -62,7 +62,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
           <div className="hidden lg:flex items-center gap-3">
             <a
               href="#contact"
-              className="flex items-center gap-2 bg-white/85 hover:bg-white backdrop-blur-md text-[#171717] border border-white/60 text-[15px] font-semibold px-6 py-2.5 rounded-[10px] shadow-[0_4px_16px_rgba(23,23,23,0.08)] transition-all"
+              className="flex items-center gap-2 bg-white/85 hover:bg-white backdrop-blur-md text-[#171717] border border-white/60 text-[15px] font-semibold px-6 py-2.5 rounded-full shadow-[0_4px_16px_rgba(23,23,23,0.08)] transition-all"
             >
               <span>Contact</span>
             </a>
@@ -128,10 +128,10 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
         )}
       </header>
 
-      {/* Mobile Sticky Bottom Glassmorphism Navigation Bar */}
+      {/* Mobile Sticky Bottom Glassmorphism Navigation Pill */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="xl:hidden fixed bottom-3 inset-x-3 z-50 bg-white/45 backdrop-blur-xl p-1.5 rounded-[12px] border border-white/55 shadow-[0_8px_32px_rgba(23,23,23,0.12)] grid grid-cols-3 gap-1"
+        className="xl:hidden fixed bottom-3 inset-x-3 z-50 bg-white/45 backdrop-blur-xl p-1.5 rounded-full border border-white/55 shadow-[0_8px_32px_rgba(23,23,23,0.12)] grid grid-cols-3 gap-1"
       >
         {navLinks.map((link) => {
           const isActive =
@@ -142,7 +142,7 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
             <Link
               key={link.name}
               href={link.href}
-              className={`text-[12px] sm:text-[13px] font-medium py-2.5 px-2 rounded-[8px] text-center truncate transition-all ${
+              className={`text-[12px] sm:text-[13px] font-medium py-2.5 px-3 rounded-full text-center truncate transition-all ${
                 isActive
                   ? 'text-[#171717] bg-white/90 shadow-[0_2px_8px_rgba(23,23,23,0.08)] font-semibold'
                   : 'text-[#171717]/80 hover:text-[#171717] hover:bg-white/40'

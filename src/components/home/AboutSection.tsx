@@ -18,7 +18,7 @@ interface AboutSectionProps {
 export default function AboutSection({ onOpenConsultation }: AboutSectionProps) {
   return (
     <section id="about" className="py-24 bg-white relative">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
           <div className="lg:col-span-6">
@@ -39,7 +39,7 @@ export default function AboutSection({ onOpenConsultation }: AboutSectionProps) 
             <div className="flex flex-wrap gap-4">
               <button
                 onClick={onOpenConsultation}
-                className="inline-flex items-center gap-2 bg-[#171717] text-white text-[15px] font-semibold px-6 py-3 rounded-[10px] hover:bg-[#F47721] transition-colors"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#F47721] via-[#DF5D1C] to-[#B84116] hover:brightness-105 text-white text-[15px] font-semibold px-6 py-3 rounded-[10px] shadow-[0_6px_18px_rgba(212,85,27,0.35)] transition-all"
               >
                 <span>Request Site Inspection</span>
                 <ArrowRight className="w-4 h-4" />

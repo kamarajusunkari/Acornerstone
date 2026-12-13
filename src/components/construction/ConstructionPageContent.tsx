@@ -93,7 +93,7 @@ export default function ConstructionPageContent() {
     <>
       {/* 1. Construction Works Hero */}
       <section className="relative min-h-[88vh] pt-28 pb-16 lg:py-32 flex items-center bg-[#F5F3EE] overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 w-full">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 flex flex-col justify-center">
               <div className="inline-flex items-center gap-2 bg-white border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-5 w-fit">
@@ -165,7 +165,7 @@ export default function ConstructionPageContent() {
                   Why Civil Works Need Built-In Structural Protection
                 </h2>
                 <p className="text-sm sm:text-base text-[#CCCCCC] leading-relaxed mb-6">
-                  From day one of footing concrete to terrace finishing, we embed waterproofing admixtures, anti-corrosion rebar protection, and non-shrink grouts into the structural shell — saving lakhs in future repairs.
+                  From day one of footing concrete to terrace finishing, we embed waterproofing admixtures, anti-corrosion rebar protection, and non-shrink grouts into the structural shell â€” saving lakhs in future repairs.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
@@ -206,7 +206,7 @@ export default function ConstructionPageContent() {
 
       {/* 2. Core Construction Services Grid */}
       <section id="services" className="py-24 bg-white border-y border-[#E2DFD7] relative">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
               Civil &amp; Structural Scope
@@ -255,7 +255,7 @@ export default function ConstructionPageContent() {
 
       {/* 3. Engineering & Material Specification Explorer */}
       <section id="specs" className="py-24 bg-[#F5F3EE] relative">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
               Engineering Specifications
@@ -335,7 +335,7 @@ export default function ConstructionPageContent() {
 
       {/* 4. Interactive Construction & BOQ Estimator */}
       <section id="estimator" className="py-24 bg-white border-y border-[#E2DFD7] relative">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.15em] px-4 py-1.5 rounded-[8px] mb-4">
               <Calculator className="w-3.5 h-3.5 text-[#D4AF37]" />
@@ -453,7 +453,7 @@ export default function ConstructionPageContent() {
                   Indicative Civil Estimate
                 </span>
                 <div className="font-heading font-semibold text-3xl sm:text-4xl text-white mb-1">
-                  ₹{estMin.toLocaleString('en-IN')} &ndash; ₹{estMax.toLocaleString('en-IN')}
+                  â‚¹{estMin.toLocaleString('en-IN')} &ndash; â‚¹{estMax.toLocaleString('en-IN')}
                 </div>
                 <p className="text-xs text-[#CCCCCC] mb-6">
                   {projectType} &middot; {builtUpSqFt.toLocaleString()} Sq.Ft.
@@ -494,7 +494,7 @@ export default function ConstructionPageContent() {
               <button
                 onClick={() =>
                   openConsultation(
-                    `Civil Estimate: ${projectType} (${builtUpSqFt} Sq.Ft.${isStructuralBuild ? `, ${packageTier}, ${floors}` : ''}) — Est. ₹${estMin.toLocaleString('en-IN')}–₹${estMax.toLocaleString('en-IN')}`
+                    `Civil Estimate: ${projectType} (${builtUpSqFt} Sq.Ft.${isStructuralBuild ? `, ${packageTier}, ${floors}` : ''}) â€” Est. â‚¹${estMin.toLocaleString('en-IN')}â€“â‚¹${estMax.toLocaleString('en-IN')}`
                   )
                 }
                 className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#F47721] via-[#DF5D1C] to-[#B84116] hover:brightness-105 text-white font-semibold text-[15px] py-3.5 rounded-[10px] shadow-[0_6px_20px_rgba(212,85,27,0.4)] transition-all"
@@ -509,7 +509,7 @@ export default function ConstructionPageContent() {
 
       {/* 5. 6-Stage Civil Execution Timeline */}
       <section className="py-24 bg-[#F5F3EE] relative">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
               Stage-Wise Execution
@@ -559,7 +559,7 @@ export default function ConstructionPageContent() {
 
       {/* 6. Featured Construction Projects */}
       <section id="projects" className="py-24 bg-white border-t border-[#E2DFD7] relative">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
               Civil Portfolio
@@ -638,7 +638,7 @@ export default function ConstructionPageContent() {
 
       {/* 7. Construction FAQs */}
       <section className="py-24 bg-white border-t border-[#E2DFD7]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4">
               <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.15em] px-3.5 py-1.5 rounded-[8px] mb-4">
