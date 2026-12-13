@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useConsultation } from '@/components/layout/SiteShell';
 import ProcessTimeline from '@/components/process/ProcessTimeline';
 import ProjectsGallery from '@/components/projects/ProjectsGallery';
@@ -11,7 +11,8 @@ import {
   MessageCircle,
   ArrowDown,
   ArrowRight,
-  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   CloudRain,
   Droplets,
   Waves,
@@ -266,6 +267,20 @@ export default function WaterproofingOriginalContent() {
   const { openConsultation } = useConsultation();
   const [activeBrandTab, setActiveBrandTab] = useState<'drfixit' | 'fosroc' | 'myk'>('drfixit');
   const [heroIndex, setHeroIndex] = useState<number>(0);
+  const productsCarouselRef = useRef<HTMLDivElement>(null);
+
+  const handleBrandChange = (brand: 'drfixit' | 'fosroc' | 'myk') => {
+    setActiveBrandTab(brand);
+    productsCarouselRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+  };
+
+  const scrollProductsCarousel = (direction: number) => {
+    if (!productsCarouselRef.current) return;
+    productsCarouselRef.current.scrollBy({
+      left: direction * 300,
+      behavior: 'smooth',
+    });
+  };
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -359,8 +374,8 @@ export default function WaterproofingOriginalContent() {
             style={{ backgroundImage: `url('${slide.src}')` }}
           />
         ))}
-        {/* Clean Light Mask for Crisp Readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#171717]/45 via-[#171717]/30 to-[#171717]/60" />
+        {/* Lighter Mask so Waterproofing Photography Stands Out */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#171717]/25 via-[#171717]/15 to-[#171717]/35" />
 
         <div className="relative z-10 max-w-[1500px] mx-auto w-full text-center mt-8 flex flex-col items-center">
           <div className="w-full lg:w-[78%] mx-auto flex flex-col items-center">
@@ -369,33 +384,26 @@ export default function WaterproofingOriginalContent() {
               <span>Cornerstone Waterproofing · Authorized Applicator &amp; Retail Supply</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-semibold text-white mb-6 leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-semibold text-white mb-6 leading-[1.1] drop-shadow-[0_2px_16px_rgba(0,0,0,0.45)]">
               Protecting Your Structures with{' '}
               <span className="text-[#D4AF37]">Advanced Waterproofing</span>
             </h1>
-            <p className="mt-2 text-base sm:text-xl text-[#EAE8E3] max-w-3xl mx-auto font-normal leading-relaxed">
+            <p className="mt-2 text-base sm:text-xl text-[#F5F3EE] max-w-3xl mx-auto font-normal leading-relaxed drop-shadow-[0_1px_10px_rgba(0,0,0,0.45)]">
               Turn disconnected vulnerabilities into robust, long-lasting defenses. We provide industry-leading solutions &amp; genuine products at our shop to safeguard your buildings against water damage.
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-3.5 justify-center">
-              <button
-                onClick={() => openConsultation('Roof Waterproofing Estimate')}
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#D96B27] to-[#B84B1D] hover:brightness-105 text-white px-8 py-3.5 rounded-[10px] font-semibold text-[15px] shadow-[0_6px_22px_rgba(184,75,29,0.45)] transition-all"
-              >
-                <span>Get an Estimate</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
+            <div className="mt-9 grid grid-cols-2 sm:inline-flex sm:items-center gap-2.5 sm:gap-4 w-full sm:w-auto max-w-md sm:max-w-none mx-auto">
               <a
                 href="#problems"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-[#E8C962] to-[#C89F2B] hover:brightness-105 text-[#171717] px-7 py-3.5 rounded-[10px] font-semibold text-[15px] shadow-sm transition-all"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-gradient-to-r from-[#E8C962] to-[#C89F2B] hover:brightness-105 text-[#171717] px-3 sm:px-7 py-3.5 rounded-[10px] font-semibold text-[13px] sm:text-[15px] shadow-sm transition-all whitespace-nowrap"
               >
                 <span>Explore Solutions</span>
               </a>
               <a
                 href="#products"
-                className="inline-flex items-center gap-2 bg-white/95 hover:bg-white text-[#171717] border border-white/60 px-7 py-3.5 rounded-[10px] font-semibold text-[15px] shadow-sm transition-all"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-white/95 hover:bg-white text-[#171717] border border-white/60 px-3 sm:px-7 py-3.5 rounded-[10px] font-semibold text-[13px] sm:text-[15px] shadow-sm transition-all whitespace-nowrap"
               >
-                <Store className="w-4 h-4 text-[#B84B1D]" />
+                <Store className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#B84B1D] shrink-0" />
                 <span>Shop Products</span>
               </a>
             </div>
@@ -532,9 +540,9 @@ export default function WaterproofingOriginalContent() {
           </div>
 
           {/* Brand Tabs Carousel */}
-          <div className="flex sm:justify-center items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth snap-x py-1 mb-10">
+          <div className="flex sm:justify-center items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth snap-x py-1 mb-6 sm:mb-10">
             <button
-              onClick={() => setActiveBrandTab('drfixit')}
+              onClick={() => handleBrandChange('drfixit')}
               className={`px-7 py-3 rounded-full text-sm sm:text-[15px] font-semibold transition-all shrink-0 snap-start whitespace-nowrap ${
                 activeBrandTab === 'drfixit'
                   ? 'bg-gradient-to-r from-[#E8C962] via-[#D4AF37] to-[#B89026] text-[#171717] shadow-[0_4px_16px_rgba(212,175,55,0.35)]'
@@ -544,7 +552,7 @@ export default function WaterproofingOriginalContent() {
               Dr. Fixit ({DR_FIXIT_PRODUCTS.length} Products)
             </button>
             <button
-              onClick={() => setActiveBrandTab('fosroc')}
+              onClick={() => handleBrandChange('fosroc')}
               className={`px-7 py-3 rounded-full text-sm sm:text-[15px] font-semibold transition-all shrink-0 snap-start whitespace-nowrap ${
                 activeBrandTab === 'fosroc'
                   ? 'bg-gradient-to-r from-[#D96B27] to-[#B84B1D] text-white shadow-[0_4px_16px_rgba(184,75,29,0.35)]'
@@ -554,7 +562,7 @@ export default function WaterproofingOriginalContent() {
               Fosroc ({FOSROC_PRODUCTS.length} Products)
             </button>
             <button
-              onClick={() => setActiveBrandTab('myk')}
+              onClick={() => handleBrandChange('myk')}
               className={`px-7 py-3 rounded-full text-sm sm:text-[15px] font-semibold transition-all shrink-0 snap-start whitespace-nowrap ${
                 activeBrandTab === 'myk'
                   ? 'bg-gradient-to-r from-[#E8C962] via-[#D4AF37] to-[#B89026] text-[#171717] shadow-[0_4px_16px_rgba(212,175,55,0.35)]'
@@ -565,13 +573,41 @@ export default function WaterproofingOriginalContent() {
             </button>
           </div>
 
-          {/* Product Grid */}
+          {/* Mobile Carousel Controls */}
+          <div className="flex sm:hidden items-center justify-between mb-3">
+            <span className="text-xs font-medium text-[#555555]">
+              Swipe to browse {activeProducts.length} {activeBrandLabel} products
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => scrollProductsCarousel(-1)}
+                aria-label="Previous product"
+                className="w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-[#FAF6EC] border border-[#E2DFD7] text-[#171717] flex items-center justify-center transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollProductsCarousel(1)}
+                aria-label="Next product"
+                className="w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-[#FAF6EC] border border-[#E2DFD7] text-[#171717] flex items-center justify-center transition-colors"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Product Carousel on Mobile, Multi-Column Grid on Tablet/Desktop */}
           <div className="w-full">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div
+              ref={productsCarouselRef}
+              className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible no-scrollbar scroll-smooth snap-x snap-mandatory pb-2 sm:pb-0"
+            >
               {activeProducts.map((prod) => (
                 <div
                   key={prod.name}
-                  className="bg-white rounded-[12px] overflow-hidden border border-[#E2DFD7] shadow-[0_4px_20px_rgba(23,23,23,0.04)] hover:border-[#D4AF37] hover:shadow-[0_12px_30px_rgba(212,175,55,0.14)] transition-all duration-300 flex flex-col justify-between h-full group"
+                  className="w-[82%] sm:w-auto shrink-0 sm:shrink snap-start bg-white rounded-[12px] overflow-hidden border border-[#E2DFD7] shadow-[0_4px_20px_rgba(23,23,23,0.04)] hover:border-[#D4AF37] hover:shadow-[0_12px_30px_rgba(212,175,55,0.14)] transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     {/* Real Image + Official Brand Badge */}
