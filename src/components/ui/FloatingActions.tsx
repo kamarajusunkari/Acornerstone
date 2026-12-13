@@ -6,9 +6,10 @@ import { MessageSquare, Phone, Calculator, ArrowUp } from 'lucide-react';
 
 interface FloatingActionsProps {
   onOpenConsultation: () => void;
+  visible?: boolean;
 }
 
-export default function FloatingActions({ onOpenConsultation }: FloatingActionsProps) {
+export default function FloatingActions({ onOpenConsultation, visible = false }: FloatingActionsProps) {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -28,7 +29,14 @@ export default function FloatingActions({ onOpenConsultation }: FloatingActionsP
   )}`;
 
   return (
-    <div className="fixed bottom-20 right-4 xl:bottom-6 xl:right-6 z-40 flex flex-col gap-2.5 items-end">
+    <div
+      aria-hidden={!visible}
+      className={`fixed bottom-20 right-4 xl:bottom-6 xl:right-6 z-40 flex flex-col gap-2.5 items-end transition-all duration-300 ${
+        visible
+          ? 'opacity-100 translate-x-0 pointer-events-auto'
+          : 'opacity-0 translate-x-6 pointer-events-none'
+      }`}
+    >
       {showScrollTop && (
         <button
           onClick={scrollToTop}

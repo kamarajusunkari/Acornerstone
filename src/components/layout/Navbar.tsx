@@ -7,9 +7,10 @@ import { Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConsultation?: () => void;
+  showMobileBottomBar?: boolean;
 }
 
-export default function Navbar({ onOpenConsultation }: NavbarProps) {
+export default function Navbar({ onOpenConsultation, showMobileBottomBar = false }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
@@ -159,10 +160,15 @@ export default function Navbar({ onOpenConsultation }: NavbarProps) {
         )}
       </header>
 
-      {/* Mobile Sticky Bottom Dark Glassmorphism Navigation Pill */}
+      {/* Mobile Sticky Bottom Dark Glassmorphism Navigation Pill — Revealed After Hero */}
       <nav
         aria-label="Mobile Bottom Navigation"
-        className="xl:hidden fixed bottom-3 inset-x-3 z-50 bg-[#171717]/80 backdrop-blur-xl p-1.5 rounded-full border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.32)] grid grid-cols-3 gap-1"
+        aria-hidden={!showMobileBottomBar}
+        className={`xl:hidden fixed bottom-3 inset-x-3 z-50 bg-[#171717]/80 backdrop-blur-xl p-1.5 rounded-full border border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.32)] grid grid-cols-3 gap-1 transition-all duration-300 ${
+          showMobileBottomBar
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 translate-y-6 pointer-events-none'
+        }`}
       >
         {navLinks.map((link) => {
           const isActive =
