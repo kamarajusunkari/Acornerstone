@@ -30,7 +30,7 @@ const BRAND_PRODUCTS = {
     { name: 'Nitoproof 600', desc: 'Elastomeric polyurethane & bituminous waterproofing membrane.', category: 'Membrane' },
     { name: 'Renderoc S2', desc: 'High-performance polymer-modified concrete repair mortar.', category: 'Repair' },
     { name: 'Conbextra GP2', desc: 'Non-shrink free-flow cementitious precision grout.', category: 'Grouting' },
-    { name: 'Dekguard', desc: 'Anti-carbonation & chloride-resistant protective faÃ§ade coating.', category: 'Protective Coating' },
+    { name: 'Dekguard', desc: 'Anti-carbonation & chloride-resistant protective façade coating.', category: 'Protective Coating' },
   ],
   myk: [
     { name: 'AquArm Coat 2C', desc: 'Two-component flexible cementitious waterproofing slurry.', category: 'Cementitious' },

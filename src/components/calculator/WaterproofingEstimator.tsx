@@ -17,7 +17,7 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
   const [isCalculating, setIsCalculating] = useState<boolean>(false);
 
   const [result, setResult] = useState<EstimationResult>({
-    estimatedCostRange: { min: 65000, max: 81000, currency: 'INR (â‚¹)' },
+    estimatedCostRange: { min: 65000, max: 81000, currency: 'INR (₹)' },
     recommendedLayers: [
       { layerName: '01. Substrate Conditioning & Primer', chemicalSystem: 'Penetrating Acrylic Primer', coveragePerSqFt: '0.12 kg / sq.ft' },
       { layerName: '02. Crack Sealing & Joint Fillet', chemicalSystem: 'Polyurethane Elastomeric Joint Mastic', coveragePerSqFt: '100% of all fissures' },
@@ -221,7 +221,7 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
                   Estimated Turnkey Investment Range:
                 </span>
                 <div className="font-heading font-semibold text-3xl sm:text-4xl text-white">
-                  â‚¹{result.estimatedCostRange.min.toLocaleString()} &ndash; â‚¹{result.estimatedCostRange.max.toLocaleString()}
+                  ₹{result.estimatedCostRange.min.toLocaleString()} &ndash; ₹{result.estimatedCostRange.max.toLocaleString()}
                 </div>
                 <div className="flex items-center gap-4 mt-3 pt-3 border-t border-white/10 text-xs text-[#CCCCCC]">
                   <span className="flex items-center gap-1">
@@ -266,7 +266,7 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
               <button
                 onClick={() =>
                   onOpenConsultation(
-                    `Estimator Quotation: ${areaType} (${squareFeet} sq.ft) - Approx â‚¹${result.estimatedCostRange.min.toLocaleString()} to â‚¹${result.estimatedCostRange.max.toLocaleString()}`
+                    `Estimator Quotation: ${areaType} (${squareFeet} sq.ft) - Approx ₹${result.estimatedCostRange.min.toLocaleString()} to ₹${result.estimatedCostRange.max.toLocaleString()}`
                   )
                 }
                 className="w-full flex items-center justify-center gap-2 bg-[#F47721] hover:bg-[#d96312] text-white font-semibold text-[15px] py-3.5 rounded-[10px] transition-colors"

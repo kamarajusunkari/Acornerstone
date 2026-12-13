@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useConsultation } from '@/components/layout/SiteShell';
 import {
   INTERIOR_OFFERINGS,
@@ -25,6 +25,8 @@ import {
   MapPin,
   HelpCircle,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Star,
   MessageSquare,
   X,
@@ -93,7 +95,20 @@ export default function InteriorPageContent() {
   const [heroSubmitting, setHeroSubmitting] = useState(false);
   const [heroSubmitted, setHeroSubmitted] = useState<{ referenceId: string; whatsappUrl: string } | null>(null);
 
+  const [offeringFilter, setOfferingFilter] = useState<string>('All');
   const [activeRoomTab, setActiveRoomTab] = useState<string>('All');
+
+  const offeringTabsRef = useRef<HTMLDivElement>(null);
+  const inspTabsRef = useRef<HTMLDivElement>(null);
+  const inspCardsRef = useRef<HTMLDivElement>(null);
+
+  const scrollCarousel = (ref: React.RefObject<HTMLDivElement | null>, dir: 'left' | 'right', step = 360) => {
+    if (!ref.current) return;
+    ref.current.scrollBy({
+      left: dir === 'left' ? -step : step,
+      behavior: 'smooth',
+    });
+  };
   const [lightboxItem, setLightboxItem] = useState<InteriorInspirationItem | null>(null);
   const [selectedService, setSelectedService] = useState<InteriorService | null>(null);
 
@@ -204,6 +219,13 @@ export default function InteriorPageContent() {
     calcSummary = `${wardrobeCount}x ${wardrobeType} Wardrobes (${wardrobeHeight}, ${wardrobeFinish})`;
   }
 
+  const filteredOfferings =
+    offeringFilter === 'All'
+      ? INTERIOR_OFFERINGS
+      : offeringFilter === 'Residential' || offeringFilter === 'Commercial'
+      ? INTERIOR_OFFERINGS.filter((item) => item.segment === offeringFilter)
+      : INTERIOR_OFFERINGS.filter((item) => item.id === offeringFilter);
+
   const filteredInspirations =
     activeRoomTab === 'All'
       ? INTERIOR_INSPIRATIONS
@@ -232,42 +254,44 @@ export default function InteriorPageContent() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#171717]/45 via-[#171717]/22 to-[#171717]/10" />
 
         <div className="relative z-10 max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Editorial Copy â€” Second on Mobile, First on Desktop */}
-            <div className="lg:col-span-7 text-white order-2 lg:order-1">
-              <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-white/95 text-xs font-medium uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Editorial Copy - First on Mobile & Desktop */}
+            <div className="lg:col-span-7 text-white order-1">
+              <div className="hidden md:inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 text-white/95 text-xs font-medium uppercase tracking-[0.16em] px-4 py-1.5 rounded-[8px] mb-6">
                 <Sparkles className="w-3.5 h-3.5 text-white/90" />
                 <span>Cornerstone Interiors &middot; Architectural Design Studio</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-semibold text-white leading-[1.08] mb-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.4)]">
+              <h1 className="text-3xl sm:text-5xl lg:text-[62px] font-semibold text-white leading-[1.08] mb-4 sm:mb-5 drop-shadow-[0_2px_16px_rgba(0,0,0,0.4)]">
                 Home to timeless,{' '}
                 <span className="text-[#E8C962]">moisture-safe</span> interiors.
               </h1>
 
-              <p className="text-base sm:text-lg text-white/95 max-w-2xl leading-relaxed mb-8 drop-shadow-[0_1px_10px_rgba(0,0,0,0.4)]">
-                Bespoke modular kitchens, custom wardrobes, architectural ceilings, and full-home turnkey execution â€” engineered over damp-proof foundations with a 10-year warranty.
+              <p className="text-sm sm:text-lg text-white/95 max-w-2xl leading-relaxed mb-6 sm:mb-8 drop-shadow-[0_1px_10px_rgba(0,0,0,0.4)]">
+                Bespoke modular kitchens, custom wardrobes, architectural ceilings, and full-home turnkey execution &mdash; engineered over damp-proof foundations with a 10-year warranty.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="grid grid-cols-2 sm:inline-flex sm:items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
                 <a
                   href="#estimator"
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-[#D96B27] to-[#B84B1D] hover:brightness-105 text-white font-semibold text-[15px] px-7 py-3.5 rounded-[10px] shadow-[0_6px_20px_rgba(184,75,29,0.35)] transition-all"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-gradient-to-r from-[#D96B27] to-[#B84B1D] hover:brightness-105 text-white font-semibold text-[13px] sm:text-[15px] px-3 sm:px-7 py-3 sm:py-3.5 rounded-[10px] shadow-[0_6px_20px_rgba(184,75,29,0.35)] transition-all whitespace-nowrap"
                 >
-                  <span>Calculate Interior Cost</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span className="sm:hidden">Calculate Cost</span>
+                  <span className="hidden sm:inline">Calculate Interior Cost</span>
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </a>
                 <a
                   href="#inspirations"
-                  className="inline-flex items-center gap-2 bg-white/90 hover:bg-white border border-white/60 text-[#171717] font-semibold text-[15px] px-7 py-3.5 rounded-[10px] shadow-sm transition-all"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 bg-white/90 hover:bg-white border border-white/60 text-[#171717] font-semibold text-[13px] sm:text-[15px] px-3 sm:px-7 py-3 sm:py-3.5 rounded-[10px] shadow-sm transition-all whitespace-nowrap"
                 >
-                  <span>Explore Design Gallery</span>
+                  <span className="sm:hidden">Explore Gallery</span>
+                  <span className="hidden sm:inline">Explore Design Gallery</span>
                 </a>
               </div>
             </div>
 
-            {/* Clean Premium Floating Lead Form Card â€” First on Mobile, Right on Desktop */}
-            <div className="lg:col-span-5 order-1 lg:order-2">
+            {/* Clean Premium Floating Lead Form Card - Below Copy on Mobile, Right on Desktop */}
+            <div className="lg:col-span-5 order-2">
               <div className="bg-white/95 backdrop-blur-md rounded-[12px] p-6 sm:p-8 shadow-[0_24px_60px_-12px_rgba(23,23,23,0.28)] border border-white/70 text-[#171717]">
                 {heroSubmitted ? (
                   <div className="py-10 text-center flex flex-col items-center">
@@ -420,22 +444,22 @@ export default function InteriorPageContent() {
       {/* 2. TRUST & GUARANTEE STRIP */}
       <section className="bg-[#F5F3EE] border-b border-[#E2DFD7] py-9">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {[
               { icon: Clock, title: '45-Day Move-In*', sub: 'Guaranteed turnkey delivery' },
               { icon: ShieldCheck, title: 'Flat 10-Yr Warranty*', sub: 'On modular ply & hardware' },
               { icon: BadgeCheck, title: '146 Quality Checks', sub: 'Includes dampness & plumbing test' },
               { icon: Award, title: 'No Hidden Costs', sub: 'Itemized transparent BOQ' },
             ].map((item) => (
-              <div key={item.title} className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-[10px] bg-white border border-[#E2DFD7] flex items-center justify-center text-[#171717] shrink-0">
-                  <item.icon className="w-5 h-5 text-[#D4AF37]" />
+              <div key={item.title} className="flex items-center gap-2 sm:gap-3.5 min-w-0">
+                <div className="w-8 h-8 sm:w-11 sm:h-11 rounded-[8px] sm:rounded-[10px] bg-white border border-[#E2DFD7] flex items-center justify-center text-[#171717] shrink-0">
+                  <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-[#D4AF37]" />
                 </div>
-                <div>
-                  <div className="font-heading font-semibold text-sm sm:text-base text-[#171717]">
+                <div className="min-w-0">
+                  <div className="font-heading font-semibold text-[11px] sm:text-base text-[#171717] whitespace-nowrap leading-tight">
                     {item.title}
                   </div>
-                  <div className="text-xs text-[#555555]">{item.sub}</div>
+                  <div className="text-[10.5px] sm:text-xs text-[#555555] leading-snug mt-0.5">{item.sub}</div>
                 </div>
               </div>
             ))}
@@ -443,23 +467,72 @@ export default function InteriorPageContent() {
         </div>
       </section>
 
-      {/* 3. ONE-STOP SHOP FOR ALL THINGS INTERIORS */}
+      {/* 3. ONE-STOP SHOP FOR RESIDENTIAL & COMMERCIAL INTERIORS */}
       <section id="services" className="py-24 bg-white">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
-              What We Offer
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B84B1D] mb-2 block">
+              What We Offer &middot; Homes &amp; All Commercials
             </span>
             <h2 className="text-3xl sm:text-[40px] font-semibold text-[#171717] mb-3 leading-[1.15]">
-              One-stop shop for all things interiors
+              One-stop shop for residential &amp; commercial interiors
             </h2>
             <p className="text-base text-[#555555] leading-relaxed">
-              Be it end-to-end interiors, modular kitchens, or damp-proof renovations â€” we design and execute everything under one roof.
+              From homes, modular kitchens, and villas to shopping malls, showrooms, office rooms, clinics, and hotels &mdash; we design and execute every interior space under one roof.
             </p>
           </div>
 
+          {/* Offering Tabs Carousel */}
+          <div className="relative flex items-center gap-2 mb-12">
+            <button
+              type="button"
+              onClick={() => scrollCarousel(offeringTabsRef, 'left', 220)}
+              aria-label="Previous offering category"
+              className="w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-white border border-[#E2DFD7] text-[#171717] flex items-center justify-center shrink-0 transition-colors"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <div
+              ref={offeringTabsRef}
+              className="flex items-center gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x py-1 flex-1"
+            >
+              {[
+                { id: 'All', label: 'All Spaces' },
+                { id: 'Residential', label: 'Homes & Villas' },
+                { id: 'Commercial', label: 'All Commercials' },
+                { id: 'modular-interiors', label: 'Modular Kitchens & Wardrobes' },
+                { id: 'office-interiors', label: 'Corporate Offices & Workspaces' },
+                { id: 'showroom-retail', label: 'Showrooms & Retail' },
+                { id: 'shopping-malls', label: 'Shopping Malls & Multiplexes' },
+                { id: 'hospitality-clinics', label: 'Hotels, Clinics & Suites' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setOfferingFilter(tab.id)}
+                  className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all shrink-0 snap-start whitespace-nowrap ${
+                    offeringFilter === tab.id
+                      ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] border-[#B89026] shadow-xs'
+                      : 'bg-[#F5F3EE] text-[#555555] border-[#E2DFD7] hover:border-[#D4AF37] hover:text-[#171717]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => scrollCarousel(offeringTabsRef, 'right', 220)}
+              aria-label="Next offering category"
+              className="w-8 h-8 rounded-full bg-[#F5F3EE] hover:bg-white border border-[#E2DFD7] text-[#171717] flex items-center justify-center shrink-0 transition-colors"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Offering Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {INTERIOR_OFFERINGS.map((offer) => (
+            {filteredOfferings.map((offer) => (
               <div
                 key={offer.id}
                 onClick={() => openConsultation(`Interior Enquiry: ${offer.title}`)}
@@ -472,15 +545,26 @@ export default function InteriorPageContent() {
                       alt={offer.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 bg-[#171717] text-[#D4AF37] text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-[8px]">
-                      {offer.tag}
-                    </span>
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                      <span className="bg-white/90 backdrop-blur-sm text-[#171717] text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
+                        {offer.tag}
+                      </span>
+                      <span
+                        className={`text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full ${
+                          offer.segment === 'Commercial'
+                            ? 'bg-gradient-to-r from-[#D96B27] to-[#B84B1D] text-white'
+                            : 'bg-[#E8C962]/95 text-[#171717]'
+                        }`}
+                      >
+                        {offer.segment}
+                      </span>
+                    </div>
                   </div>
                   <div className="p-6">
                     <h3 className="text-lg font-medium text-[#171717] mb-1">
                       {offer.title}
                     </h3>
-                    <p className="text-xs font-medium text-[#F47721] mb-2">{offer.subtitle}</p>
+                    <p className="text-xs font-medium text-[#B84B1D] mb-2">{offer.subtitle}</p>
                     <p className="text-sm text-[#555555] leading-relaxed">{offer.description}</p>
                   </div>
                 </div>
@@ -496,50 +580,101 @@ export default function InteriorPageContent() {
         </div>
       </section>
 
-      {/* 4. INSPIRATION FOR HOME INTERIOR DESIGNS */}
+      {/* 4. INSPIRATION FOR HOME & COMMERCIAL INTERIOR DESIGNS */}
       <section id="inspirations" className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7]">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
+              <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B84B1D] mb-2 block">
                 Design Ideas &amp; Room Gallery
               </span>
               <h2 className="text-3xl sm:text-[40px] font-semibold text-[#171717] leading-[1.15]">
-                Inspiration for home interior designs
+                Inspiration for home &amp; commercial interior designs
               </h2>
             </div>
+
+            <div className="flex items-center gap-4 shrink-0">
+              <button
+                onClick={() => openConsultation('Custom Interior Design')}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#171717] hover:text-[#F47721] transition-colors"
+              >
+                <span>Talk to a Designer</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollCarousel(inspCardsRef, 'left', 420)}
+                  aria-label="Scroll design gallery left"
+                  className="w-10 h-10 rounded-full bg-white border border-[#E2DFD7] hover:border-[#D4AF37] text-[#171717] flex items-center justify-center shadow-xs transition-all"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollCarousel(inspCardsRef, 'right', 420)}
+                  aria-label="Scroll design gallery right"
+                  className="w-10 h-10 rounded-full bg-white border border-[#E2DFD7] hover:border-[#D4AF37] text-[#171717] flex items-center justify-center shadow-xs transition-all"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Room Tabs Carousel */}
+          <div className="relative flex items-center gap-2 mb-10">
             <button
-              onClick={() => openConsultation('Custom Interior Design')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#171717] hover:text-[#F47721] transition-colors"
+              type="button"
+              onClick={() => scrollCarousel(inspTabsRef, 'left', 220)}
+              aria-label="Previous room category"
+              className="w-8 h-8 rounded-full bg-white hover:bg-[#FAF6EC] border border-[#E2DFD7] text-[#171717] flex items-center justify-center shrink-0 transition-colors"
             >
-              <span>Talk to a Designer</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <div
+              ref={inspTabsRef}
+              className="flex items-center gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x py-1 flex-1"
+            >
+              {['All', 'Living Room', 'Modular Kitchen', 'Bedroom', 'Wardrobe', 'Dining & Pooja', 'Bathroom', 'Commercial'].map(
+                (room) => (
+                  <button
+                    key={room}
+                    type="button"
+                    onClick={() => {
+                      setActiveRoomTab(room);
+                      inspCardsRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
+                    }}
+                    className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all shrink-0 snap-start whitespace-nowrap ${
+                      activeRoomTab === room
+                        ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] border-[#B89026] shadow-xs'
+                        : 'bg-white text-[#555555] border-[#E2DFD7] hover:border-[#D4AF37] hover:text-[#171717]'
+                    }`}
+                  >
+                    {room}
+                  </button>
+                )
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => scrollCarousel(inspTabsRef, 'right', 220)}
+              aria-label="Next room category"
+              className="w-8 h-8 rounded-full bg-white hover:bg-[#FAF6EC] border border-[#E2DFD7] text-[#171717] flex items-center justify-center shrink-0 transition-colors"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-2 mb-10">
-            {['All', 'Living Room', 'Modular Kitchen', 'Bedroom', 'Wardrobe', 'Dining & Pooja', 'Bathroom', 'Commercial'].map(
-              (room) => (
-                <button
-                  key={room}
-                  onClick={() => setActiveRoomTab(room)}
-                  className={`px-4 py-2 rounded-[8px] text-xs font-semibold transition-all ${
-                    activeRoomTab === room
-                      ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] shadow-sm'
-                      : 'bg-white text-[#555555] border border-[#E2DFD7] hover:border-[#D4AF37]'
-                  }`}
-                >
-                  {room}
-                </button>
-              )
-            )}
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Inspiration Cards Carousel */}
+          <div
+            ref={inspCardsRef}
+            className="flex gap-5 sm:gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-2"
+          >
             {filteredInspirations.map((item) => (
               <div
                 key={item.id}
-                className="bg-white rounded-[12px] overflow-hidden border border-[#E2DFD7] shadow-sm hover:border-[#D4AF37] transition-all group flex flex-col justify-between"
+                className="w-[84%] sm:w-[47%] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)] shrink-0 snap-start bg-white rounded-[12px] overflow-hidden border border-[#E2DFD7] shadow-sm hover:border-[#D4AF37] transition-all group flex flex-col justify-between"
               >
                 <div>
                   <div className="aspect-[4/3] overflow-hidden relative">
@@ -561,7 +696,7 @@ export default function InteriorPageContent() {
                     </span>
                   </div>
                   <div className="p-5">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D4AF37]">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B84B1D]">
                       {item.style}
                     </span>
                     <h3 className="font-heading font-medium text-base text-[#171717] mt-1 mb-1.5">
@@ -877,7 +1012,7 @@ export default function InteriorPageContent() {
                   Estimated Interior Investment
                 </span>
                 <div className="font-heading font-semibold text-3xl sm:text-4xl text-white mb-2">
-                  â‚¹{(calcMin / 100000).toFixed(2)}L &ndash; â‚¹{(calcMax / 100000).toFixed(2)}L
+                  ₹{(calcMin / 100000).toFixed(2)}L &ndash; ₹{(calcMax / 100000).toFixed(2)}L
                 </div>
                 <p className="text-xs text-[#CCCCCC] mb-6 leading-relaxed">{calcSummary}</p>
 
@@ -909,7 +1044,7 @@ export default function InteriorPageContent() {
               <button
                 onClick={() =>
                   openConsultation(
-                    `Interior Estimate: ${calcSummary} â€” â‚¹${calcMin.toLocaleString('en-IN')}â€“â‚¹${calcMax.toLocaleString('en-IN')}`
+                    `Interior Estimate: ${calcSummary} — ₹${calcMin.toLocaleString('en-IN')}–₹${calcMax.toLocaleString('en-IN')}`
                   )
                 }
                 className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#F47721] via-[#DF5D1C] to-[#B84116] hover:brightness-105 text-white font-semibold text-[15px] py-3.5 rounded-[10px] shadow-[0_6px_20px_rgba(212,85,27,0.4)] transition-all"
@@ -1022,7 +1157,7 @@ export default function InteriorPageContent() {
         </div>
       </section>
 
-      {/* 8. HOMES DELIVERED â€” REAL HOME TOURS */}
+      {/* 8. HOMES DELIVERED — REAL HOME TOURS */}
       <section id="projects" className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7]">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-10">

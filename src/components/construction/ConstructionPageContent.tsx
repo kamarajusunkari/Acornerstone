@@ -165,7 +165,7 @@ export default function ConstructionPageContent() {
                   Why Civil Works Need Built-In Structural Protection
                 </h2>
                 <p className="text-sm sm:text-base text-[#CCCCCC] leading-relaxed mb-6">
-                  From day one of footing concrete to terrace finishing, we embed waterproofing admixtures, anti-corrosion rebar protection, and non-shrink grouts into the structural shell â€” saving lakhs in future repairs.
+                  From day one of footing concrete to terrace finishing, we embed waterproofing admixtures, anti-corrosion rebar protection, and non-shrink grouts into the structural shell — saving lakhs in future repairs.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
@@ -453,7 +453,7 @@ export default function ConstructionPageContent() {
                   Indicative Civil Estimate
                 </span>
                 <div className="font-heading font-semibold text-3xl sm:text-4xl text-white mb-1">
-                  â‚¹{estMin.toLocaleString('en-IN')} &ndash; â‚¹{estMax.toLocaleString('en-IN')}
+                  ₹{estMin.toLocaleString('en-IN')} &ndash; ₹{estMax.toLocaleString('en-IN')}
                 </div>
                 <p className="text-xs text-[#CCCCCC] mb-6">
                   {projectType} &middot; {builtUpSqFt.toLocaleString()} Sq.Ft.
@@ -494,7 +494,7 @@ export default function ConstructionPageContent() {
               <button
                 onClick={() =>
                   openConsultation(
-                    `Civil Estimate: ${projectType} (${builtUpSqFt} Sq.Ft.${isStructuralBuild ? `, ${packageTier}, ${floors}` : ''}) â€” Est. â‚¹${estMin.toLocaleString('en-IN')}â€“â‚¹${estMax.toLocaleString('en-IN')}`
+                    `Civil Estimate: ${projectType} (${builtUpSqFt} Sq.Ft.${isStructuralBuild ? `, ${packageTier}, ${floors}` : ''}) — Est. ₹${estMin.toLocaleString('en-IN')}–₹${estMax.toLocaleString('en-IN')}`
                   )
                 }
                 className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#F47721] via-[#DF5D1C] to-[#B84116] hover:brightness-105 text-white font-semibold text-[15px] py-3.5 rounded-[10px] shadow-[0_6px_20px_rgba(212,85,27,0.4)] transition-all"

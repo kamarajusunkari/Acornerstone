@@ -46,6 +46,7 @@ export interface InteriorProject {
 
 export interface InteriorOffering {
   id: string;
+  segment: 'Residential' | 'Commercial';
   title: string;
   subtitle: string;
   description: string;
@@ -372,6 +373,7 @@ export const INTERIOR_PROJECTS: InteriorProject[] = [
 export const INTERIOR_OFFERINGS: InteriorOffering[] = [
   {
     id: 'modular-interiors',
+    segment: 'Residential',
     title: 'Modular Interiors',
     subtitle: 'Kitchens, wardrobes & storage',
     description: 'Factory-finished BWP marine plywood kitchens, sliding wardrobes, TV consoles, and crockery units.',
@@ -381,30 +383,73 @@ export const INTERIOR_OFFERINGS: InteriorOffering[] = [
   },
   {
     id: 'full-home-interiors',
+    segment: 'Residential',
     title: 'Full Home Interiors',
-    subtitle: 'Turnkey home solutions',
-    description: 'End-to-end design, false ceilings, wall finishes, lighting, and custom carpentry for 1–4 BHK homes & villas.',
+    subtitle: 'Turnkey 1–4 BHK & villa solutions',
+    description: 'End-to-end design, false ceilings, wall finishes, lighting, and custom carpentry for homes & villas.',
     image: '/images/interior/hero-living.jpg',
     tag: '45-Day Move-In',
     startingLabel: 'Starting ₹4.2L'
   },
   {
     id: 'luxury-interiors',
-    title: 'Luxury Interiors',
-    subtitle: 'Tailored to elevate your lifestyle',
-    description: 'Bespoke fluted teak paneling, Italian marble, PU matte shutters, and warm architectural lighting.',
+    segment: 'Residential',
+    title: 'Luxury Residences',
+    subtitle: 'Bespoke architectural living',
+    description: 'Fluted teak paneling, Italian marble, PU matte shutters, pooja rooms, and warm architectural lighting.',
     image: '/images/interior/luxury-wardrobe.jpg',
     tag: 'Bespoke Finishes',
     startingLabel: 'Custom BOQ'
   },
   {
     id: 'renovations',
-    title: 'Renovations & Fit-Outs',
-    subtitle: 'Expert structural + interior upgrades',
-    description: 'Complete damp-proofing, sunken bathroom makeovers, re-tiling, and commercial office fit-outs.',
-    image: '/images/interior/commercial-office.jpg',
+    segment: 'Residential',
+    title: 'Damp-Proof Renovations',
+    subtitle: 'Wet-zone & full-home upgrades',
+    description: 'Complete damp-proofing, sunken bathroom makeovers, re-tiling with epoxy grout, and home remodeling.',
+    image: '/images/interior/bathroom-spa.jpg',
     tag: 'Moisture-Safe',
     startingLabel: 'Site Audit First'
+  },
+  {
+    id: 'office-interiors',
+    segment: 'Commercial',
+    title: 'Corporate Offices & Workspaces',
+    subtitle: 'Executive rooms, cabins & workstations',
+    description: 'Acoustic glass conference rooms, ergonomic workstation bays, director cabins, and concealed MEP fit-outs.',
+    image: '/images/interior/commercial-office.jpg',
+    tag: 'Commercial Office',
+    startingLabel: 'Turnkey Fit-Out'
+  },
+  {
+    id: 'showroom-retail',
+    segment: 'Commercial',
+    title: 'Showrooms & Retail Stores',
+    subtitle: 'High-impact brand display environments',
+    description: 'Custom display fixtures, feature merchandise walls, spotlighting grids, billing counters, and seamless stone flooring.',
+    image: '/images/interior/showroom-retail.jpg',
+    tag: 'Showrooms',
+    startingLabel: 'Brand-Aligned'
+  },
+  {
+    id: 'shopping-malls',
+    segment: 'Commercial',
+    title: 'Shopping Malls & Multiplex Zones',
+    subtitle: 'Anchor outlets, food courts & lobbies',
+    description: 'High-traffic commercial interiors for mall kiosks, fashion outlets, food court seating, and architectural ceilings.',
+    image: '/images/interior/shopping-mall.jpg',
+    tag: 'Malls & Retail',
+    startingLabel: 'High-Traffic Spec'
+  },
+  {
+    id: 'hospitality-clinics',
+    segment: 'Commercial',
+    title: 'Hotels, Clinics & Commercial Suites',
+    subtitle: 'Hospitality, healthcare & institutional',
+    description: 'Reception lobbies, boutique hotel rooms, medical clinics, cafés, and lounges engineered for durability and hygiene.',
+    image: '/images/interior/hotel-lobby.jpg',
+    tag: 'All Commercials',
+    startingLabel: 'On-Time Delivery'
   }
 ];
 

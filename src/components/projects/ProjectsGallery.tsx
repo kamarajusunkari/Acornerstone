@@ -63,16 +63,16 @@ export default function ProjectsGallery({ onOpenConsultation }: ProjectsGalleryP
 
         {/* Projects Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((proj, idx) => {
-            const projectImages = [
-              '/images/waterproofing/terrace-cool-roof.jpg',
-              '/images/waterproofing/basement-retaining.jpg',
-              '/images/waterproofing/bathroom-wet-area.jpg',
-              '/images/waterproofing/basement-retaining.jpg',
-              '/images/waterproofing/exterior-facade.jpg',
-              '/images/waterproofing/exterior-facade.jpg',
-            ];
-            const cardImage = projectImages[idx % projectImages.length];
+          {filteredProjects.map((proj) => {
+            const projectImageById: Record<string, string> = {
+              'proj-1': '/images/waterproofing/terrace-cool-roof.jpg',
+              'proj-2': '/images/waterproofing/basement-retaining.jpg',
+              'proj-3': '/images/waterproofing/bathroom-wet-area.jpg',
+              'proj-4': '/images/waterproofing/basement-retaining.jpg',
+              'proj-5': '/images/waterproofing/exterior-facade.jpg',
+              'proj-6': '/images/waterproofing/exterior-facade.jpg',
+            };
+            const cardImage = projectImageById[proj.id] || '/images/waterproofing/terrace-cool-roof.jpg';
             return (
             <div
               key={proj.id}

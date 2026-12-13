@@ -106,7 +106,7 @@ export default function HomePageContent() {
             </h1>
 
             <p className="mt-2 text-base sm:text-lg text-[#EAE8E3] max-w-3xl mx-auto leading-relaxed">
-              Complete Waterproofing, Moisture-Safe Interiors, and Turnkey Civil Construction Works â€” built on trust and defined by quality.
+              Complete Waterproofing, Moisture-Safe Interiors, and Turnkey Civil Construction Works — built on trust and defined by quality.
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
