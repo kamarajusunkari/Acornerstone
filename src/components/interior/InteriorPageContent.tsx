@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useConsultation } from '@/components/layout/SiteShell';
+import PartnerBrandLogos from '@/components/ui/PartnerBrandLogos';
+import CustomDropdown from '@/components/ui/CustomDropdown';
 import {
   INTERIOR_OFFERINGS,
   INTERIOR_INSPIRATIONS,
@@ -64,17 +66,6 @@ const SERVICE_ICONS: Record<string, React.ReactNode> = {
   'commercial-fitouts': <Building2 className="w-5 h-5" />,
 };
 
-const PARTNER_BRANDS = [
-  'CenturyPly',
-  'Greenply BWP',
-  'Hettich',
-  'Blum Hardware',
-  'Saint-Gobain Gyproc',
-  'Asian Paints',
-  'Dr. Fixit',
-  'MYK Arment',
-];
-
 export default function InteriorPageContent() {
   const { openConsultation } = useConsultation();
 
@@ -101,6 +92,8 @@ export default function InteriorPageContent() {
   const offeringTabsRef = useRef<HTMLDivElement>(null);
   const inspTabsRef = useRef<HTMLDivElement>(null);
   const inspCardsRef = useRef<HTMLDivElement>(null);
+  const calcTabsRef = useRef<HTMLDivElement>(null);
+  const projectTabsRef = useRef<HTMLDivElement>(null);
 
   const scrollCarousel = (ref: React.RefObject<HTMLDivElement | null>, dir: 'left' | 'right', step = 360) => {
     if (!ref.current) return;
@@ -468,9 +461,9 @@ export default function InteriorPageContent() {
       </section>
 
       {/* 3. ONE-STOP SHOP FOR RESIDENTIAL & COMMERCIAL INTERIORS */}
-      <section id="services" className="py-24 bg-white">
+      <section id="services" className="py-12 sm:py-14 bg-white">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="text-center max-w-3xl mx-auto mb-10">
+          <div className="text-center max-w-3xl mx-auto mb-6">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B84B1D] mb-2 block">
               What We Offer &middot; Homes &amp; All Commercials
             </span>
@@ -483,7 +476,7 @@ export default function InteriorPageContent() {
           </div>
 
           {/* Offering Tabs Carousel */}
-          <div className="relative flex items-center gap-2 mb-12">
+          <div className="relative flex items-center gap-2 mb-8">
             <button
               type="button"
               onClick={() => scrollCarousel(offeringTabsRef, 'left', 220)}
@@ -581,9 +574,9 @@ export default function InteriorPageContent() {
       </section>
 
       {/* 4. INSPIRATION FOR HOME & COMMERCIAL INTERIOR DESIGNS */}
-      <section id="inspirations" className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7]">
+      <section id="inspirations" className="py-12 sm:py-14 bg-[#F5F3EE] border-y border-[#E2DFD7]">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B84B1D] mb-2 block">
                 Design Ideas &amp; Room Gallery
@@ -623,7 +616,7 @@ export default function InteriorPageContent() {
           </div>
 
           {/* Room Tabs Carousel */}
-          <div className="relative flex items-center gap-2 mb-10">
+          <div className="relative flex items-center gap-2 mb-7">
             <button
               type="button"
               onClick={() => scrollCarousel(inspTabsRef, 'left', 220)}
@@ -720,7 +713,7 @@ export default function InteriorPageContent() {
       </section>
 
       {/* 5. 3-TAB INTERACTIVE PRICE CALCULATOR */}
-      <section id="estimator" className="py-24 bg-white">
+      <section id="estimator" className="py-12 sm:py-14 bg-white">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.15em] px-4 py-1.5 rounded-[8px] mb-4">
@@ -735,35 +728,67 @@ export default function InteriorPageContent() {
             </p>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-3 mb-10">
-            {[
-              { id: 'full-home', label: 'Full Home Interior' },
-              { id: 'kitchen', label: 'Modular Kitchen' },
-              { id: 'wardrobe', label: 'Modular Wardrobe' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setCalcTab(tab.id as typeof calcTab)}
-                className={`px-6 py-3 rounded-[10px] text-[15px] font-semibold transition-all ${
-                  calcTab === tab.id
-                    ? 'bg-gradient-to-r from-[#E8C962] via-[#D4AF37] to-[#B89026] text-[#171717] shadow-[0_4px_16px_rgba(212,175,55,0.3)]'
-                    : 'bg-white text-[#555555] border border-[#E2DFD7] hover:border-[#D4AF37] hover:text-[#171717]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="relative flex items-center justify-center gap-2 mb-10 max-w-2xl mx-auto">
+            <button
+              type="button"
+              onClick={() => scrollCarousel(calcTabsRef, 'left', 180)}
+              aria-label="Previous calculator tab"
+              className="sm:hidden w-8 h-8 rounded-full bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] flex items-center justify-center shrink-0"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <div
+              ref={calcTabsRef}
+              className="flex sm:justify-center items-center gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x py-1 flex-1"
+            >
+              {[
+                { id: 'full-home', label: 'Full Home Interior' },
+                { id: 'kitchen', label: 'Modular Kitchen' },
+                { id: 'wardrobe', label: 'Modular Wardrobe' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setCalcTab(tab.id as typeof calcTab)}
+                  className={`px-6 py-3 rounded-full text-xs sm:text-[15px] font-semibold transition-all shrink-0 snap-start whitespace-nowrap ${
+                    calcTab === tab.id
+                      ? 'bg-gradient-to-r from-[#E8C962] via-[#D4AF37] to-[#B89026] text-[#171717] shadow-[0_4px_16px_rgba(212,175,55,0.3)]'
+                      : 'bg-white text-[#555555] border border-[#E2DFD7] hover:border-[#D4AF37] hover:text-[#171717]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => scrollCarousel(calcTabsRef, 'right', 180)}
+              aria-label="Next calculator tab"
+              className="sm:hidden w-8 h-8 rounded-full bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] flex items-center justify-center shrink-0"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
           </div>
 
-          <div className="bg-[#F5F3EE] rounded-[12px] border border-[#E2DFD7] shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-7 p-6 sm:p-10 bg-white border-b lg:border-b-0 lg:border-r border-[#E2DFD7] flex flex-col gap-6">
+          <div className="bg-[#F5F3EE] rounded-[12px] border border-[#E2DFD7] shadow-sm grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-7 p-6 sm:p-10 bg-white rounded-t-[12px] lg:rounded-tr-none lg:rounded-l-[12px] border-b lg:border-b-0 lg:border-r border-[#E2DFD7] flex flex-col gap-6">
               {calcTab === 'full-home' && (
                 <>
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-3">
                       01. Select Your BHK Configuration
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <CustomDropdown
+                      className="sm:hidden"
+                      value={bhk}
+                      onChange={(val) => setBhk(val as typeof bhk)}
+                      ariaLabel="Select Your BHK Configuration"
+                      options={(['1 BHK', '2 BHK', '3 BHK', '4 BHK+'] as const).map((item) => ({
+                        value: item,
+                        label: item,
+                      }))}
+                    />
+                    <div className="hidden sm:grid sm:grid-cols-4 gap-2.5">
                       {(['1 BHK', '2 BHK', '3 BHK', '4 BHK+'] as const).map((item) => (
                         <button
                           key={item}
@@ -785,7 +810,39 @@ export default function InteriorPageContent() {
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-3">
                       02. Select Scopes to Include
                     </label>
-                    <div className="flex flex-wrap gap-2">
+                    <CustomDropdown
+                      className="sm:hidden"
+                      value={
+                        selectedRooms.length === 6
+                          ? 'all-6'
+                          : selectedRooms.length === 5 && !selectedRooms.includes('Wall Painting')
+                          ? 'core-5'
+                          : selectedRooms.length === 2 && selectedRooms.includes('Modular Kitchen') && selectedRooms.includes('Wardrobes')
+                          ? 'kitchen-wardrobe'
+                          : selectedRooms.length === 3 && selectedRooms.includes('Bathroom Waterproofing') && selectedRooms.includes('Wall Painting')
+                          ? 'kitchen-bath'
+                          : 'core-5'
+                      }
+                      onChange={(val) => {
+                        if (val === 'all-6') {
+                          setSelectedRooms(['Modular Kitchen', 'Wardrobes', 'False Ceiling', 'TV Unit', 'Wall Painting', 'Bathroom Waterproofing']);
+                        } else if (val === 'core-5') {
+                          setSelectedRooms(['Modular Kitchen', 'Wardrobes', 'False Ceiling', 'TV Unit', 'Bathroom Waterproofing']);
+                        } else if (val === 'kitchen-wardrobe') {
+                          setSelectedRooms(['Modular Kitchen', 'Wardrobes']);
+                        } else if (val === 'kitchen-bath') {
+                          setSelectedRooms(['Modular Kitchen', 'Wall Painting', 'Bathroom Waterproofing']);
+                        }
+                      }}
+                      ariaLabel="Select Scopes to Include"
+                      options={[
+                        { value: 'core-5', label: 'Core 5 Scopes', description: 'Kitchen, Wardrobes, Ceiling, TV & Bath' },
+                        { value: 'all-6', label: 'All 6 Turnkey Scopes', description: 'Includes full interior wall painting' },
+                        { value: 'kitchen-wardrobe', label: 'Modular Kitchen & Wardrobes', description: 'Essential modular woodwork only' },
+                        { value: 'kitchen-bath', label: 'Kitchen, Paint & Bath Waterproofing', description: 'Wet-zone + paint upgrade' },
+                      ]}
+                    />
+                    <div className="hidden sm:flex flex-wrap gap-2">
                       {[
                         'Modular Kitchen',
                         'Wardrobes',
@@ -818,7 +875,18 @@ export default function InteriorPageContent() {
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-3">
                       03. Pick Your Package
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <CustomDropdown
+                      className="sm:hidden"
+                      value={homePackage}
+                      onChange={(val) => setHomePackage(val as typeof homePackage)}
+                      ariaLabel="Pick Your Package"
+                      options={[
+                        { value: 'Essential', label: 'Essential', description: 'Smart, durable laminate essentials' },
+                        { value: 'Comfort', label: 'Comfort', description: 'IS:710 BWP ply + soft-close + acrylic' },
+                        { value: 'Luxury', label: 'Luxury', description: 'Bespoke veneers, PU matte & stone' },
+                      ]}
+                    />
+                    <div className="hidden sm:grid sm:grid-cols-3 gap-3">
                       {[
                         { name: 'Essential', desc: 'Smart, durable laminate essentials' },
                         { name: 'Comfort', desc: 'IS:710 BWP ply + soft-close + acrylic' },
@@ -851,7 +919,17 @@ export default function InteriorPageContent() {
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-3">
                       01. Select Kitchen Layout
                     </label>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <CustomDropdown
+                      className="sm:hidden"
+                      value={kitchenLayout}
+                      onChange={(val) => setKitchenLayout(val as typeof kitchenLayout)}
+                      ariaLabel="Select Kitchen Layout"
+                      options={(['L-Shaped', 'U-Shaped', 'Parallel', 'Straight'] as const).map((layout) => ({
+                        value: layout,
+                        label: layout,
+                      }))}
+                    />
+                    <div className="hidden sm:grid sm:grid-cols-4 gap-2.5">
                       {(['L-Shaped', 'U-Shaped', 'Parallel', 'Straight'] as const).map((layout) => (
                         <button
                           key={layout}
@@ -873,7 +951,17 @@ export default function InteriorPageContent() {
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-3">
                       02. Kitchen Dimensions
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <CustomDropdown
+                      className="sm:hidden"
+                      value={kitchenSize}
+                      onChange={(val) => setKitchenSize(val as typeof kitchenSize)}
+                      ariaLabel="Kitchen Dimensions"
+                      options={(['Compact (8x8)', 'Standard (10x10)', 'Spacious (12x12+)'] as const).map((sz) => ({
+                        value: sz,
+                        label: sz,
+                      }))}
+                    />
+                    <div className="hidden sm:grid sm:grid-cols-3 gap-2.5">
                       {(['Compact (8x8)', 'Standard (10x10)', 'Spacious (12x12+)'] as const).map((sz) => (
                         <button
                           key={sz}
@@ -895,7 +983,17 @@ export default function InteriorPageContent() {
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-3">
                       03. Shutter Finish (Over IS:710 BWP Marine Ply)
                     </label>
-                    <div className="grid grid-cols-3 gap-2.5">
+                    <CustomDropdown
+                      className="sm:hidden"
+                      value={kitchenFinish}
+                      onChange={(val) => setKitchenFinish(val as typeof kitchenFinish)}
+                      ariaLabel="Shutter Finish"
+                      options={(['Laminate', 'Acrylic', 'PU Matte'] as const).map((fin) => ({
+                        value: fin,
+                        label: fin,
+                      }))}
+                    />
+                    <div className="hidden sm:grid grid-cols-3 gap-2.5">
                       {(['Laminate', 'Acrylic', 'PU Matte'] as const).map((fin) => (
                         <button
                           key={fin}
@@ -921,40 +1019,62 @@ export default function InteriorPageContent() {
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-3">
                       01. Door Type &amp; Number of Wardrobes
                     </label>
-                    <div className="grid grid-cols-2 gap-3 mb-4">
-                      {(['Sliding', 'Swing'] as const).map((wt) => (
-                        <button
-                          key={wt}
-                          type="button"
-                          onClick={() => setWardrobeType(wt)}
-                          className={`py-3 rounded-[8px] border text-sm font-semibold transition-all ${
-                            wardrobeType === wt
-                              ? 'bg-gradient-to-r from-[#F47721] to-[#B84116] text-white border-transparent'
-                              : 'bg-white text-[#171717] border-[#E2DFD7] hover:border-[#D4AF37]'
-                          }`}
-                        >
-                          {wt} Door Wardrobe
-                        </button>
-                      ))}
+                    <div className="sm:hidden grid grid-cols-2 gap-2.5">
+                      <CustomDropdown
+                        value={wardrobeType}
+                        onChange={(val) => setWardrobeType(val as typeof wardrobeType)}
+                        ariaLabel="Door Type"
+                        options={[
+                          { value: 'Sliding', label: 'Sliding Door' },
+                          { value: 'Swing', label: 'Swing Door' },
+                        ]}
+                      />
+                      <CustomDropdown
+                        value={String(wardrobeCount)}
+                        onChange={(val) => setWardrobeCount(Number(val))}
+                        ariaLabel="Number of Wardrobes"
+                        options={[1, 2, 3, 4].map((num) => ({
+                          value: String(num),
+                          label: `${num} Wardrobe${num > 1 ? 's' : ''}`,
+                        }))}
+                      />
                     </div>
-
-                    <div className="flex items-center justify-between bg-[#F5F3EE] p-3.5 rounded-[8px] border border-[#E2DFD7]">
-                      <span className="text-sm font-medium text-[#171717]">Number of Wardrobes</span>
-                      <div className="flex items-center gap-2.5">
-                        {[1, 2, 3, 4].map((num) => (
+                    <div className="hidden sm:block">
+                      <div className="grid grid-cols-2 gap-3 mb-4">
+                        {(['Sliding', 'Swing'] as const).map((wt) => (
                           <button
-                            key={num}
+                            key={wt}
                             type="button"
-                            onClick={() => setWardrobeCount(num)}
-                            className={`w-8 h-8 rounded-[8px] text-xs font-semibold transition-all ${
-                              wardrobeCount === num
-                                ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717]'
-                                : 'bg-white border border-[#E2DFD7] text-[#555555]'
+                            onClick={() => setWardrobeType(wt)}
+                            className={`py-3 rounded-[8px] border text-sm font-semibold transition-all ${
+                              wardrobeType === wt
+                                ? 'bg-gradient-to-r from-[#F47721] to-[#B84116] text-white border-transparent'
+                                : 'bg-white text-[#171717] border-[#E2DFD7] hover:border-[#D4AF37]'
                             }`}
                           >
-                            {num}
+                            {wt} Door Wardrobe
                           </button>
                         ))}
+                      </div>
+
+                      <div className="flex items-center justify-between bg-[#F5F3EE] p-3.5 rounded-[8px] border border-[#E2DFD7]">
+                        <span className="text-sm font-medium text-[#171717]">Number of Wardrobes</span>
+                        <div className="flex items-center gap-2.5">
+                          {[1, 2, 3, 4].map((num) => (
+                            <button
+                              key={num}
+                              type="button"
+                              onClick={() => setWardrobeCount(num)}
+                              className={`w-8 h-8 rounded-[8px] text-xs font-semibold transition-all ${
+                                wardrobeCount === num
+                                  ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717]'
+                                  : 'bg-white border border-[#E2DFD7] text-[#555555]'
+                              }`}
+                            >
+                              {num}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -963,7 +1083,17 @@ export default function InteriorPageContent() {
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-3">
                       02. Height &amp; Storage
                     </label>
-                    <div className="grid grid-cols-2 gap-3">
+                    <CustomDropdown
+                      className="sm:hidden"
+                      value={wardrobeHeight}
+                      onChange={(val) => setWardrobeHeight(val as typeof wardrobeHeight)}
+                      ariaLabel="Height & Storage"
+                      options={(['7 ft Standard', 'Floor-to-Ceiling + Loft'] as const).map((wh) => ({
+                        value: wh,
+                        label: wh,
+                      }))}
+                    />
+                    <div className="hidden sm:grid grid-cols-2 gap-3">
                       {(['7 ft Standard', 'Floor-to-Ceiling + Loft'] as const).map((wh) => (
                         <button
                           key={wh}
@@ -985,7 +1115,17 @@ export default function InteriorPageContent() {
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-3">
                       03. Shutter Finish
                     </label>
-                    <div className="grid grid-cols-3 gap-2.5">
+                    <CustomDropdown
+                      className="sm:hidden"
+                      value={wardrobeFinish}
+                      onChange={(val) => setWardrobeFinish(val as typeof wardrobeFinish)}
+                      ariaLabel="Wardrobe Shutter Finish"
+                      options={(['Laminate', 'Fluted Wood + Glass', 'Acrylic'] as const).map((wf) => ({
+                        value: wf,
+                        label: wf,
+                      }))}
+                    />
+                    <div className="hidden sm:grid grid-cols-3 gap-2.5">
                       {(['Laminate', 'Fluted Wood + Glass', 'Acrylic'] as const).map((wf) => (
                         <button
                           key={wf}
@@ -1006,7 +1146,7 @@ export default function InteriorPageContent() {
               )}
             </div>
 
-            <div className="lg:col-span-5 p-6 sm:p-10 bg-gradient-to-br from-[#231F1D] via-[#171717] to-[#2B211B] text-white flex flex-col justify-between">
+            <div className="lg:col-span-5 p-6 sm:p-10 bg-gradient-to-br from-[#231F1D] via-[#171717] to-[#2B211B] rounded-b-[12px] lg:rounded-bl-none lg:rounded-r-[12px] text-white flex flex-col justify-between">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] block mb-2">
                   Estimated Interior Investment
@@ -1058,7 +1198,7 @@ export default function InteriorPageContent() {
       </section>
 
       {/* 6. HOW IT WORKS */}
-      <section className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7]">
+      <section className="py-12 sm:py-14 bg-[#F5F3EE] border-y border-[#E2DFD7]">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
@@ -1111,7 +1251,7 @@ export default function InteriorPageContent() {
       </section>
 
       {/* 7. SPECIALIZED INTERIOR CAPABILITIES */}
-      <section className="py-24 bg-white">
+      <section className="py-12 sm:py-14 bg-white">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
@@ -1157,111 +1297,142 @@ export default function InteriorPageContent() {
         </div>
       </section>
 
-      {/* 8. HOMES DELIVERED — REAL HOME TOURS */}
-      <section id="projects" className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7]">
+      {/* 8. OUR WORKS — CONTINUOUS PROJECT CAROUSEL */}
+      <section id="projects" className="py-12 sm:py-14 bg-[#F5F3EE] border-y border-[#E2DFD7] overflow-hidden">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
-              Real Home Tours
+          <div className="text-center max-w-3xl mx-auto mb-8">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B84B1D] mb-2 block">
+              Our Works &middot; Real Home &amp; Commercial Tours
             </span>
             <h2 className="text-3xl sm:text-[40px] font-semibold text-[#171717] mb-3 leading-[1.15]">
               Homes &amp; Workspaces Delivered
             </h2>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {['All', 'Residential', 'Modular Kitchen', 'Commercial', 'Renovation'].map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setProjectFilter(cat)}
-                className={`px-4 py-2 rounded-[8px] text-xs font-semibold transition-all ${
-                  projectFilter === cat
-                    ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] shadow-sm'
-                    : 'bg-white text-[#555555] border border-[#E2DFD7] hover:border-[#D4AF37]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Works Tabs Carousel */}
+          <div className="relative flex items-center justify-center gap-2 mb-10 max-w-3xl mx-auto">
+            <button
+              type="button"
+              onClick={() => scrollCarousel(projectTabsRef, 'left', 200)}
+              aria-label="Previous project category"
+              className="w-8 h-8 rounded-full bg-white hover:bg-[#FAF6EC] border border-[#E2DFD7] text-[#171717] flex items-center justify-center shrink-0 transition-colors"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+            </button>
+            <div
+              ref={projectTabsRef}
+              className="flex sm:justify-center items-center gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x py-1 flex-1"
+            >
+              {['All', 'Residential', 'Modular Kitchen', 'Commercial', 'Renovation'].map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setProjectFilter(cat)}
+                  className={`px-5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all shrink-0 snap-start whitespace-nowrap ${
+                    projectFilter === cat
+                      ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] border-[#B89026] shadow-xs'
+                      : 'bg-white text-[#555555] border-[#E2DFD7] hover:border-[#D4AF37] hover:text-[#171717]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => scrollCarousel(projectTabsRef, 'right', 200)}
+              aria-label="Next project category"
+              className="w-8 h-8 rounded-full bg-white hover:bg-[#FAF6EC] border border-[#E2DFD7] text-[#171717] flex items-center justify-center shrink-0 transition-colors"
+            >
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {filteredProjects.map((proj) => (
-              <div
-                key={proj.id}
-                className="bg-white rounded-[12px] border border-[#E2DFD7] overflow-hidden shadow-sm hover:border-[#D4AF37] transition-all flex flex-col justify-between group"
-              >
-                <div>
-                  <div className="aspect-[16/9] overflow-hidden relative">
-                    <img
-                      src={proj.image}
-                      alt={proj.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-[#171717]/35" />
-                    <div className="absolute top-4 left-4 flex items-center gap-2">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider bg-white text-[#171717] px-3 py-1 rounded-[8px]">
-                        {proj.category}
-                      </span>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider bg-[#171717] text-[#D4AF37] px-3 py-1 rounded-[8px]">
-                        {proj.budgetTag}
-                      </span>
+        {/* Continuous Auto-Scrolling Works Marquee */}
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="overflow-hidden">
+            {(() => {
+              const halfLoop =
+                filteredProjects.length >= 3
+                  ? filteredProjects
+                  : [...filteredProjects, ...filteredProjects, ...filteredProjects];
+              const continuousItems = [...halfLoop, ...halfLoop];
+              return (
+                <div className="animate-marquee gap-6 py-2">
+                  {continuousItems.map((proj, idx) => (
+                    <div
+                      key={`${proj.id}-${idx}`}
+                      className="w-[310px] sm:w-[420px] lg:w-[460px] shrink-0 bg-white rounded-[12px] border border-[#E2DFD7] overflow-hidden shadow-sm hover:border-[#D4AF37] transition-all flex flex-col justify-between group"
+                    >
+                      <div>
+                        <div className="aspect-[16/10] overflow-hidden relative">
+                          <img
+                            src={proj.image}
+                            alt={proj.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                          <div className="absolute inset-0 bg-[#171717]/35" />
+                          <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                            <span className="text-[10px] font-semibold uppercase tracking-wider bg-white text-[#171717] px-3 py-1 rounded-full">
+                              {proj.category}
+                            </span>
+                            <span className="text-[10px] font-semibold uppercase tracking-wider bg-[#E8C962] text-[#171717] px-3 py-1 rounded-full">
+                              {proj.budgetTag}
+                            </span>
+                          </div>
+                          <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white text-xs">
+                            <span className="flex items-center gap-1.5 font-medium">
+                              <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
+                              {proj.location}
+                            </span>
+                            <span className="font-semibold">{proj.areaSqFt.toLocaleString()} Sq.Ft.</span>
+                          </div>
+                        </div>
+                        <div className="p-5 sm:p-6">
+                          <h3 className="text-lg font-medium text-[#171717] mb-2">
+                            {proj.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-[#555555] leading-relaxed mb-3 line-clamp-2">
+                            <strong className="text-[#171717]">Scope:</strong> {proj.scope}
+                          </p>
+                          <p className="text-xs text-[#171717] bg-[#F5F3EE] border border-[#E2DFD7] rounded-[8px] p-3 font-medium">
+                            <strong>Result:</strong> {proj.outcome}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#E2DFD7] flex items-center justify-between">
+                        <span className="text-xs font-semibold text-[#171717] bg-[#F5F3EE] border border-[#E2DFD7] px-3 py-1 rounded-full">
+                          {proj.status}
+                        </span>
+                        <button
+                          onClick={() => openConsultation(`Similar Interior Project: ${proj.title}`)}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#B84B1D] hover:text-[#171717]"
+                        >
+                          <span>Book Similar Design</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
-                    <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs">
-                      <span className="flex items-center gap-1.5 font-medium">
-                        <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
-                        {proj.location}
-                      </span>
-                      <span className="font-semibold">{proj.areaSqFt.toLocaleString()} Sq.Ft.</span>
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-lg font-medium text-[#171717] mb-2">
-                      {proj.title}
-                    </h3>
-                    <p className="text-sm text-[#555555] leading-relaxed mb-3">
-                      <strong className="text-[#171717]">Scope:</strong> {proj.scope}
-                    </p>
-                    <p className="text-xs text-[#171717] bg-[#F5F3EE] border border-[#E2DFD7] rounded-[8px] p-3 font-medium">
-                      <strong>Result:</strong> {proj.outcome}
-                    </p>
-                  </div>
+                  ))}
                 </div>
-                <div className="px-6 pb-6 pt-3 border-t border-[#E2DFD7] flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#171717] bg-[#F5F3EE] border border-[#E2DFD7] px-3 py-1 rounded-[8px]">
-                    {proj.status}
-                  </span>
-                  <button
-                    onClick={() => openConsultation(`Similar Interior Project: ${proj.title}`)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#F47721] hover:text-[#171717]"
-                  >
-                    <span>Book Similar Design</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })()}
           </div>
         </div>
       </section>
 
       {/* 9. TRUSTED BRANDS & TESTIMONIALS */}
-      <section className="py-24 bg-white">
+      <section className="py-12 sm:py-14 bg-white">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="mb-20 text-center">
-            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#555555] block mb-6">
-              Trusted Material, Hardware &amp; Waterproofing Partners
+          <div className="mb-16 text-center">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B84B1D] block mb-2">
+              Authorized Materials &amp; Hardware
             </span>
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
-              {PARTNER_BRANDS.map((brand) => (
-                <div
-                  key={brand}
-                  className="bg-[#F5F3EE] border border-[#E2DFD7] rounded-[8px] py-3.5 px-3 text-xs font-semibold text-[#171717] flex items-center justify-center text-center"
-                >
-                  {brand}
-                </div>
-              ))}
-            </div>
+            <h3 className="text-2xl sm:text-3xl font-semibold text-[#171717] mb-8">
+              Trusted Brands We Build With
+            </h3>
+            <PartnerBrandLogos />
           </div>
 
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -1300,7 +1471,7 @@ export default function InteriorPageContent() {
       </section>
 
       {/* 10. INTERIOR FAQS */}
-      <section className="py-24 bg-[#F5F3EE] border-t border-[#E2DFD7]">
+      <section className="py-12 sm:py-14 bg-[#F5F3EE] border-t border-[#E2DFD7]">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4">

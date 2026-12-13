@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { EstimationRequest, EstimationResult } from '@/lib/types';
+import CustomDropdown from '@/components/ui/CustomDropdown';
 import { Calculator, Check, ArrowRight, Shield, Clock, FileSpreadsheet, Sparkles } from 'lucide-react';
 
 interface WaterproofingEstimatorProps {
@@ -68,7 +69,7 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
   }, [areaType, squareFeet, structureAge, leakageSeverity, brandPreference]);
 
   return (
-    <section id="estimator" className="py-24 bg-white border-t border-[#E2DFD7] relative">
+    <section id="estimator" className="py-12 sm:py-14 bg-white border-t border-[#E2DFD7] relative">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -85,9 +86,9 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
         </div>
 
         {/* Calculator Main Container */}
-        <div className="bg-white rounded-[12px] border border-[#E2DFD7] shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="bg-white rounded-[12px] border border-[#E2DFD7] shadow-sm grid grid-cols-1 lg:grid-cols-12">
           {/* Controls Form (Left) */}
-          <div className="lg:col-span-7 p-6 sm:p-10 bg-white border-b lg:border-b-0 lg:border-r border-[#E2DFD7]">
+          <div className="lg:col-span-7 p-6 sm:p-10 bg-white rounded-t-[12px] lg:rounded-tr-none lg:rounded-l-[12px] border-b lg:border-b-0 lg:border-r border-[#E2DFD7]">
             <div className="flex flex-col gap-6">
               {/* 1. Area Type Selection */}
               <div>
@@ -144,32 +145,34 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-2">
                     03. Current Leakage Condition
                   </label>
-                  <select
+                  <CustomDropdown
                     value={leakageSeverity}
-                    onChange={(e) => setLeakageSeverity(e.target.value as EstimationRequest['leakageSeverity'])}
-                    className="w-full p-3 rounded-[8px] border border-[#E2DFD7] bg-[#F5F3EE] text-xs font-medium text-[#171717] focus:outline-none focus:border-[#D4AF37]"
-                  >
-                    <option value="Preventive Protection">Preventive Protection (New/Healthy)</option>
-                    <option value="Minor Dampness">Minor Dampness &amp; Paint Peeling</option>
-                    <option value="Active Water Seepage">Active Water Seepage &amp; Drops</option>
-                    <option value="Severe Structural Cracks">Severe Structural Cracks &amp; Rust</option>
-                  </select>
+                    onChange={(val) => setLeakageSeverity(val as EstimationRequest['leakageSeverity'])}
+                    ariaLabel="Current Leakage Condition"
+                    options={[
+                      { value: 'Preventive Protection', label: 'Preventive Protection (New/Healthy)' },
+                      { value: 'Minor Dampness', label: 'Minor Dampness & Paint Peeling' },
+                      { value: 'Active Water Seepage', label: 'Active Water Seepage & Drops' },
+                      { value: 'Severe Structural Cracks', label: 'Severe Structural Cracks & Rust' },
+                    ]}
+                  />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-2">
                     04. Structure Age
                   </label>
-                  <select
+                  <CustomDropdown
                     value={structureAge}
-                    onChange={(e) => setStructureAge(e.target.value as EstimationRequest['structureAge'])}
-                    className="w-full p-3 rounded-[8px] border border-[#E2DFD7] bg-[#F5F3EE] text-xs font-medium text-[#171717] focus:outline-none focus:border-[#D4AF37]"
-                  >
-                    <option value="New Construction">New Construction Underway</option>
-                    <option value="1-5 Years">1 &ndash; 5 Years Old</option>
-                    <option value="5-15 Years">5 &ndash; 15 Years Old</option>
-                    <option value="15+ Years">15+ Years (Old Structure)</option>
-                  </select>
+                    onChange={(val) => setStructureAge(val as EstimationRequest['structureAge'])}
+                    ariaLabel="Structure Age"
+                    options={[
+                      { value: 'New Construction', label: 'New Construction Underway' },
+                      { value: '1-5 Years', label: '1 – 5 Years Old' },
+                      { value: '5-15 Years', label: '5 – 15 Years Old' },
+                      { value: '15+ Years', label: '15+ Years (Old Structure)' },
+                    ]}
+                  />
                 </div>
               </div>
 
@@ -199,7 +202,7 @@ export default function WaterproofingEstimator({ onOpenConsultation }: Waterproo
           </div>
 
           {/* Results Display Panel (Right) */}
-          <div className="lg:col-span-5 p-6 sm:p-10 bg-[#171717] text-white flex flex-col justify-between">
+          <div className="lg:col-span-5 p-6 sm:p-10 bg-[#171717] rounded-b-[12px] lg:rounded-bl-none lg:rounded-r-[12px] text-white flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
                 <div>

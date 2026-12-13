@@ -17,7 +17,7 @@ interface AboutSectionProps {
 
 export default function AboutSection({ onOpenConsultation }: AboutSectionProps) {
   return (
-    <section id="about" className="py-24 bg-white relative">
+    <section id="about" className="py-12 sm:py-14 bg-white relative">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">

@@ -19,7 +19,7 @@ export default function FAQAccordion() {
   );
 
   return (
-    <section id="faq" className="py-24 bg-white relative">
+    <section id="faq" className="py-12 sm:py-14 bg-white relative">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Sticky Header + Search */}

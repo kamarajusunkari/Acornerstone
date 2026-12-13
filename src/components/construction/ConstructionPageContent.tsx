@@ -205,7 +205,7 @@ export default function ConstructionPageContent() {
       </section>
 
       {/* 2. Core Construction Services Grid */}
-      <section id="services" className="py-24 bg-white border-y border-[#E2DFD7] relative">
+      <section id="services" className="py-12 sm:py-14 bg-white border-y border-[#E2DFD7] relative">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
@@ -254,7 +254,7 @@ export default function ConstructionPageContent() {
       </section>
 
       {/* 3. Engineering & Material Specification Explorer */}
-      <section id="specs" className="py-24 bg-[#F5F3EE] relative">
+      <section id="specs" className="py-12 sm:py-14 bg-[#F5F3EE] relative">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
@@ -265,12 +265,12 @@ export default function ConstructionPageContent() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2.5 mb-10">
+          <div className="flex sm:justify-center items-center gap-2.5 overflow-x-auto no-scrollbar scroll-smooth snap-x py-1 mb-10">
             {CONSTRUCTION_SPEC_TABS.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveSpecTabId(tab.id)}
-                className={`px-5 py-2.5 rounded-[10px] text-xs sm:text-sm font-semibold transition-all ${
+                className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all shrink-0 snap-start whitespace-nowrap ${
                   activeSpecTabId === tab.id
                     ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] shadow-sm'
                     : 'bg-white text-[#555555] border border-[#E2DFD7] hover:border-[#D4AF37]'
@@ -334,7 +334,7 @@ export default function ConstructionPageContent() {
       </section>
 
       {/* 4. Interactive Construction & BOQ Estimator */}
-      <section id="estimator" className="py-24 bg-white border-y border-[#E2DFD7] relative">
+      <section id="estimator" className="py-12 sm:py-14 bg-white border-y border-[#E2DFD7] relative">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <div className="inline-flex items-center gap-2 bg-[#F5F3EE] border border-[#E2DFD7] text-[#171717] text-xs font-semibold uppercase tracking-[0.15em] px-4 py-1.5 rounded-[8px] mb-4">
@@ -508,7 +508,7 @@ export default function ConstructionPageContent() {
       </section>
 
       {/* 5. 6-Stage Civil Execution Timeline */}
-      <section className="py-24 bg-[#F5F3EE] relative">
+      <section className="py-12 sm:py-14 bg-[#F5F3EE] relative">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
@@ -558,7 +558,7 @@ export default function ConstructionPageContent() {
       </section>
 
       {/* 6. Featured Construction Projects */}
-      <section id="projects" className="py-24 bg-white border-t border-[#E2DFD7] relative">
+      <section id="projects" className="py-12 sm:py-14 bg-white border-t border-[#E2DFD7] relative">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
@@ -569,12 +569,12 @@ export default function ConstructionPageContent() {
             </h2>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
+          <div className="flex sm:justify-center items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth snap-x py-1 mb-10">
             {['All', 'Turnkey Build', 'Concrete Repair', 'Industrial', 'Retrofitting'].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setProjectFilter(cat)}
-                className={`px-4 py-2 rounded-[8px] text-xs font-semibold transition-all ${
+                className={`px-5 py-2.5 rounded-full text-xs font-semibold transition-all shrink-0 snap-start whitespace-nowrap ${
                   projectFilter === cat
                     ? 'bg-gradient-to-r from-[#E8C962] to-[#C89F2B] text-[#171717] shadow-sm'
                     : 'bg-[#F5F3EE] text-[#555555] border border-[#E2DFD7] hover:border-[#D4AF37]'
@@ -637,7 +637,7 @@ export default function ConstructionPageContent() {
       <QualitySafetySection onOpenConsultation={() => openConsultation('Turnkey Residential Construction')} />
 
       {/* 7. Construction FAQs */}
-      <section className="py-24 bg-white border-t border-[#E2DFD7]">
+      <section className="py-12 sm:py-14 bg-white border-t border-[#E2DFD7]">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-4">

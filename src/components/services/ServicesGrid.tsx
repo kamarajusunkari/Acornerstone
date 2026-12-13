@@ -36,7 +36,7 @@ export default function ServicesGrid({ onOpenConsultation }: ServicesGridProps) 
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
 
   return (
-    <section id="services" className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7] relative">
+    <section id="services" className="py-12 sm:py-14 bg-[#F5F3EE] border-y border-[#E2DFD7] relative">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">

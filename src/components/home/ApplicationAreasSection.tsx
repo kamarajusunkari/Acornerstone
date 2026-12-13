@@ -47,7 +47,7 @@ const EXPERTISE_LIST = [
 
 export default function ApplicationAreasSection() {
   return (
-    <section className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7] relative">
+    <section className="py-12 sm:py-14 bg-[#F5F3EE] border-y border-[#E2DFD7] relative">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Application Areas Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">

@@ -57,7 +57,7 @@ export default function WaterproofingPageContent() {
       <ParallaxStory />
 
       {/* Product Formulations Explorer */}
-      <section className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7] relative" id="product-catalog">
+      <section className="py-12 sm:py-14 bg-[#F5F3EE] border-y border-[#E2DFD7] relative" id="product-catalog">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">

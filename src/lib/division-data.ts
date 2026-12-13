@@ -111,6 +111,29 @@ export interface DivisionFAQ {
   answer: string;
 }
 
+export const SERVICE_DROPDOWN_OPTIONS = [
+  { group: 'Water Proofing', value: 'Roof Waterproofing', label: 'Roof Waterproofing' },
+  { group: 'Water Proofing', value: 'Terrace Waterproofing', label: 'Terrace Waterproofing' },
+  { group: 'Water Proofing', value: 'Bathroom & Toilet Waterproofing', label: 'Bathroom & Toilet Waterproofing' },
+  { group: 'Water Proofing', value: 'Basement Waterproofing', label: 'Basement Waterproofing' },
+  { group: 'Water Proofing', value: 'Construction Chemical Solutions', label: 'Construction Chemical Solutions' },
+  { group: 'Water Proofing', value: 'Crack Repair & Leakage Treatment', label: 'Crack Repair & Leakage Treatment' },
+  { group: 'Water Proofing', value: 'Protective Coatings', label: 'Protective Coatings' },
+  { group: 'Interior', value: 'Full Home Interior Design', label: 'Full Home Interior Design' },
+  { group: 'Interior', value: 'Modular Kitchen & Wardrobes', label: 'Modular Kitchen & Wardrobes' },
+  { group: 'Interior', value: 'False Ceiling & Lighting', label: 'False Ceiling & Lighting' },
+  { group: 'Interior', value: 'Wall Finishes & Damp-Proof Painting', label: 'Wall Finishes & Damp-Proof Painting' },
+  { group: 'Interior', value: 'Flooring, Tiling & Epoxy Grouting', label: 'Flooring, Tiling & Epoxy Grouting' },
+  { group: 'Interior', value: 'Commercial & Office Fit-Out', label: 'Commercial & Office Fit-Out' },
+  { group: 'Interior', value: 'Bathroom & Wet-Zone Renovation', label: 'Bathroom & Wet-Zone Renovation' },
+  { group: 'Construction Works', value: 'Turnkey Residential Construction', label: 'Turnkey Residential Construction' },
+  { group: 'Construction Works', value: 'Commercial Building Construction', label: 'Commercial Building Construction' },
+  { group: 'Construction Works', value: 'Concrete Repair & Rehabilitation', label: 'Concrete Repair & Rehabilitation' },
+  { group: 'Construction Works', value: 'Foundation & Retaining Wall Works', label: 'Foundation & Retaining Wall Works' },
+  { group: 'Construction Works', value: 'Industrial Flooring & Screeds', label: 'Industrial Flooring & Screeds' },
+  { group: 'Construction Works', value: 'Structural Retrofitting & Strengthening', label: 'Structural Retrofitting & Strengthening' },
+];
+
 export const THREE_DIVISIONS: DivisionOverview[] = [
   {
     id: 'waterproofing',

@@ -156,7 +156,7 @@ export default function HomePageContent() {
       </section>
 
       {/* Three Core Divisions Showcase */}
-      <section className="py-24 bg-[#F5F3EE] border-b border-[#E2DFD7] relative">
+      <section className="py-12 sm:py-14 bg-[#F5F3EE] border-b border-[#E2DFD7] relative">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">
@@ -222,7 +222,7 @@ export default function HomePageContent() {
       <AboutSection onOpenConsultation={() => openConsultation()} />
 
       {/* Problems Section */}
-      <section className="py-24 bg-[#F5F3EE] border-y border-[#E2DFD7] relative" id="problems">
+      <section className="py-12 sm:py-14 bg-[#F5F3EE] border-y border-[#E2DFD7] relative" id="problems">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-semibold tracking-[0.16em] text-[#D4AF37] uppercase mb-3 block">
@@ -256,7 +256,7 @@ export default function HomePageContent() {
       </section>
 
       {/* 3D Structural Visualizer Showcase */}
-      <section className="py-24 bg-white relative">
+      <section className="py-12 sm:py-14 bg-white relative">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
@@ -296,7 +296,7 @@ export default function HomePageContent() {
       <ServicesGrid onOpenConsultation={(serviceTitle) => openConsultation(serviceTitle)} />
 
       {/* Brands & Products Section */}
-      <section className="py-24 bg-white border-y border-[#E2DFD7] relative" id="products">
+      <section className="py-12 sm:py-14 bg-white border-y border-[#E2DFD7] relative" id="products">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D4AF37] mb-2 block">

@@ -26,7 +26,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#171717] text-white pt-20 pb-10 border-t border-white/10">
+    <footer className="bg-[#171717] text-white pt-14 pb-8 border-t border-white/10">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-16">
           {/* Brand Info Column — Original Approved Logo on Dark Background */}

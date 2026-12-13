@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import { COMPANY_INFO } from '@/lib/data';
+import { SERVICE_DROPDOWN_OPTIONS } from '@/lib/division-data';
+import CustomDropdown from '@/components/ui/CustomDropdown';
 import {
   Phone,
   Mail,
@@ -55,7 +57,7 @@ export default function ContactSection({ onOpenConsultation, defaultService }: C
   )}`;
 
   return (
-    <section id="contact" className="py-24 bg-[#F5F3EE] border-t border-[#E2DFD7] relative">
+    <section id="contact" className="py-12 sm:py-14 bg-[#F5F3EE] border-t border-[#E2DFD7] relative">
       <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Shaded Luxury CTA Banner */}
         <div className="bg-gradient-to-br from-[#231F1D] via-[#171717] to-[#2B211B] text-white rounded-[12px] p-8 sm:p-14 border border-[#D4AF37]/30 shadow-[0_14px_40px_rgba(23,23,23,0.12)] mb-12">
@@ -256,38 +258,12 @@ export default function ContactSection({ onOpenConsultation, defaultService }: C
                     <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-1.5">
                       Service Required
                     </label>
-                    <select
+                    <CustomDropdown
                       value={formData.service}
-                      onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                      className="w-full p-3.5 rounded-[8px] border border-[#E2DFD7] bg-[#F5F3EE] text-sm font-medium text-[#171717] focus:bg-white focus:outline-none focus:border-[#D4AF37]"
-                    >
-                      <optgroup label="Water Proofing">
-                        <option value="Roof Waterproofing">Roof Waterproofing</option>
-                        <option value="Terrace Waterproofing">Terrace Waterproofing</option>
-                        <option value="Bathroom & Toilet Waterproofing">Bathroom &amp; Toilet Waterproofing</option>
-                        <option value="Basement Waterproofing">Basement Waterproofing</option>
-                        <option value="Construction Chemical Solutions">Construction Chemical Solutions</option>
-                        <option value="Crack Repair & Leakage Treatment">Crack Repair &amp; Leakage Treatment</option>
-                        <option value="Protective Coatings">Protective Coatings</option>
-                      </optgroup>
-                      <optgroup label="Interior">
-                        <option value="Full Home Interior Design">Full Home Interior Design</option>
-                        <option value="Modular Kitchen & Wardrobes">Modular Kitchen &amp; Wardrobes</option>
-                        <option value="False Ceiling & Lighting">False Ceiling &amp; Lighting</option>
-                        <option value="Wall Finishes & Damp-Proof Painting">Wall Finishes &amp; Damp-Proof Painting</option>
-                        <option value="Flooring, Tiling & Epoxy Grouting">Flooring, Tiling &amp; Epoxy Grouting</option>
-                        <option value="Commercial & Office Fit-Out">Commercial &amp; Office Fit-Out</option>
-                        <option value="Bathroom & Wet-Zone Renovation">Bathroom &amp; Wet-Zone Renovation</option>
-                      </optgroup>
-                      <optgroup label="Construction Works">
-                        <option value="Turnkey Residential Construction">Turnkey Residential Construction</option>
-                        <option value="Commercial Building Construction">Commercial Building Construction</option>
-                        <option value="Concrete Repair & Rehabilitation">Concrete Repair &amp; Rehabilitation</option>
-                        <option value="Foundation & Retaining Wall Works">Foundation &amp; Retaining Wall Works</option>
-                        <option value="Industrial Flooring & Screeds">Industrial Flooring &amp; Screeds</option>
-                        <option value="Structural Retrofitting & Strengthening">Structural Retrofitting &amp; Strengthening</option>
-                      </optgroup>
-                    </select>
+                      onChange={(val) => setFormData({ ...formData, service: val })}
+                      ariaLabel="Service Required"
+                      options={SERVICE_DROPDOWN_OPTIONS}
+                    />
                   </div>
                 </div>
 

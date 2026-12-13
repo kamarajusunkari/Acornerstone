@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { COMPANY_INFO } from '@/lib/data';
+import { SERVICE_DROPDOWN_OPTIONS } from '@/lib/division-data';
 import { ConsultationSubmission } from '@/lib/types';
+import CustomDropdown from '@/components/ui/CustomDropdown';
 import { X, CheckCircle2, MessageSquare, ArrowRight, ShieldCheck } from 'lucide-react';
 
 interface ConsultationModalProps {
@@ -191,53 +193,30 @@ export default function ConsultationModal({ isOpen, onClose, presetService }: Co
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-1">
                     Property Type
                   </label>
-                  <select
+                  <CustomDropdown
                     value={formData.propertyType}
-                    onChange={(e) => setFormData({ ...formData, propertyType: e.target.value as ConsultationSubmission['propertyType'] })}
-                    className="w-full p-3 rounded-[8px] border border-[#E2DFD7] bg-[#F5F3EE] text-sm font-medium text-[#171717] focus:bg-white focus:outline-none focus:border-[#D4AF37]"
-                  >
-                    <option value="Residential">Residential (Villa/Apartment)</option>
-                    <option value="Commercial">Commercial Building/Office</option>
-                    <option value="Industrial">Industrial Plant/Infrastructure</option>
-                  </select>
+                    onChange={(val) =>
+                      setFormData({ ...formData, propertyType: val as ConsultationSubmission['propertyType'] })
+                    }
+                    ariaLabel="Property Type"
+                    options={[
+                      { value: 'Residential', label: 'Residential (Villa/Apartment)' },
+                      { value: 'Commercial', label: 'Commercial Building/Office' },
+                      { value: 'Industrial', label: 'Industrial Plant/Infrastructure' },
+                    ]}
+                  />
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold uppercase tracking-wider text-[#171717] mb-1">
                     Service Required
                   </label>
-                  <select
+                  <CustomDropdown
                     value={formData.serviceCategory}
-                    onChange={(e) => setFormData({ ...formData, serviceCategory: e.target.value })}
-                    className="w-full p-3 rounded-[8px] border border-[#E2DFD7] bg-[#F5F3EE] text-sm font-medium text-[#171717] focus:bg-white focus:outline-none focus:border-[#D4AF37]"
-                  >
-                    <optgroup label="Water Proofing">
-                      <option value="Roof Waterproofing">Roof Waterproofing</option>
-                      <option value="Terrace Waterproofing">Terrace Waterproofing</option>
-                      <option value="Bathroom & Toilet Waterproofing">Bathroom &amp; Toilet Waterproofing</option>
-                      <option value="Basement Waterproofing">Basement Waterproofing</option>
-                      <option value="Construction Chemical Solutions">Construction Chemical Solutions</option>
-                      <option value="Crack Repair & Leakage Treatment">Crack Repair &amp; Leakage Treatment</option>
-                      <option value="Protective Coatings">Protective Coatings</option>
-                    </optgroup>
-                    <optgroup label="Interior">
-                      <option value="Full Home Interior Design">Full Home Interior Design</option>
-                      <option value="Modular Kitchen & Wardrobes">Modular Kitchen &amp; Wardrobes</option>
-                      <option value="False Ceiling & Lighting">False Ceiling &amp; Lighting</option>
-                      <option value="Wall Finishes & Damp-Proof Painting">Wall Finishes &amp; Damp-Proof Painting</option>
-                      <option value="Flooring, Tiling & Epoxy Grouting">Flooring, Tiling &amp; Epoxy Grouting</option>
-                      <option value="Commercial & Office Fit-Out">Commercial &amp; Office Fit-Out</option>
-                      <option value="Bathroom & Wet-Zone Renovation">Bathroom &amp; Wet-Zone Renovation</option>
-                    </optgroup>
-                    <optgroup label="Construction Works">
-                      <option value="Turnkey Residential Construction">Turnkey Residential Construction</option>
-                      <option value="Commercial Building Construction">Commercial Building Construction</option>
-                      <option value="Concrete Repair & Rehabilitation">Concrete Repair &amp; Rehabilitation</option>
-                      <option value="Foundation & Retaining Wall Works">Foundation &amp; Retaining Wall Works</option>
-                      <option value="Industrial Flooring & Screeds">Industrial Flooring &amp; Screeds</option>
-                      <option value="Structural Retrofitting & Strengthening">Structural Retrofitting &amp; Strengthening</option>
-                    </optgroup>
-                  </select>
+                    onChange={(val) => setFormData({ ...formData, serviceCategory: val })}
+                    ariaLabel="Service Required"
+                    options={SERVICE_DROPDOWN_OPTIONS}
+                  />
                 </div>
               </div>
 

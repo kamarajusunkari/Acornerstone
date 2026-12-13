@@ -10,6 +10,7 @@ import ProjectsGallery from '@/components/projects/ProjectsGallery';
 import QualitySafetySection from '@/components/home/QualitySafetySection';
 import FAQAccordion from '@/components/faq/FAQAccordion';
 import { COMPANY_INFO } from '@/lib/data';
+import PartnerBrandLogos from '@/components/ui/PartnerBrandLogos';
 import {
   MessageCircle,
   ArrowDown,
@@ -236,7 +237,7 @@ export default function WaterproofingOriginalContent() {
       </section>
 
       {/* 2. Problems Section (Present Content Preserved) */}
-      <section className="py-24 bg-[#F5F3EE] relative" id="problems">
+      <section className="py-12 sm:py-14 bg-[#F5F3EE] relative" id="problems">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-semibold tracking-[0.16em] text-[#B84116] uppercase mb-3 block">
@@ -276,7 +277,7 @@ export default function WaterproofingOriginalContent() {
       </section>
 
       {/* 3. Visual Showcase: Engineered Protection by Zone */}
-      <section className="py-24 bg-white border-t border-[#E2DFD7] relative" id="environments">
+      <section className="py-12 sm:py-14 bg-white border-t border-[#E2DFD7] relative" id="environments">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl">
@@ -346,7 +347,7 @@ export default function WaterproofingOriginalContent() {
       </section>
 
       {/* 4. Brands & Products Section (Present Content Preserved & Extended) */}
-      <section className="py-24 bg-[#F5F3EE] relative border-t border-[#E2DFD7]" id="products">
+      <section className="py-12 sm:py-14 bg-[#F5F3EE] relative border-t border-[#E2DFD7]" id="products">
         <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-xs font-semibold tracking-[0.16em] text-[#B84116] uppercase mb-3 block">
@@ -360,11 +361,11 @@ export default function WaterproofingOriginalContent() {
             </p>
           </div>
 
-          {/* Tabs */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
+          {/* Tabs Carousel */}
+          <div className="flex sm:justify-center items-center gap-3 overflow-x-auto no-scrollbar scroll-smooth snap-x py-1 mb-12">
             <button
               onClick={() => setActiveBrandTab('drfixit')}
-              className={`px-8 py-3 rounded-[10px] text-[15px] font-semibold transition-all ${
+              className={`px-8 py-3 rounded-full text-[15px] font-semibold transition-all shrink-0 snap-start whitespace-nowrap ${
                 activeBrandTab === 'drfixit'
                   ? 'bg-gradient-to-r from-[#E8C962] via-[#D4AF37] to-[#B89026] text-[#171717] shadow-[0_4px_16px_rgba(212,175,55,0.35)]'
                   : 'bg-white text-[#555555] hover:text-[#171717] border border-[#E2DFD7] hover:border-[#D4AF37]'
@@ -374,7 +375,7 @@ export default function WaterproofingOriginalContent() {
             </button>
             <button
               onClick={() => setActiveBrandTab('fosroc')}
-              className={`px-8 py-3 rounded-[10px] text-[15px] font-semibold transition-all ${
+              className={`px-8 py-3 rounded-full text-[15px] font-semibold transition-all shrink-0 snap-start whitespace-nowrap ${
                 activeBrandTab === 'fosroc'
                   ? 'bg-gradient-to-r from-[#D96B27] to-[#B84B1D] text-white shadow-[0_4px_16px_rgba(184,75,29,0.35)]'
                   : 'bg-white text-[#555555] hover:text-[#171717] border border-[#E2DFD7] hover:border-[#D4AF37]'
@@ -384,7 +385,7 @@ export default function WaterproofingOriginalContent() {
             </button>
             <button
               onClick={() => setActiveBrandTab('myk')}
-              className={`px-8 py-3 rounded-[10px] text-[15px] font-semibold transition-all ${
+              className={`px-8 py-3 rounded-full text-[15px] font-semibold transition-all shrink-0 snap-start whitespace-nowrap ${
                 activeBrandTab === 'myk'
                   ? 'bg-gradient-to-r from-[#E8C962] via-[#D4AF37] to-[#B89026] text-[#171717] shadow-[0_4px_16px_rgba(212,175,55,0.35)]'
                   : 'bg-white text-[#555555] hover:text-[#171717] border border-[#E2DFD7] hover:border-[#D4AF37]'
@@ -475,6 +476,19 @@ export default function WaterproofingOriginalContent() {
 
       {/* 9. Completed Waterproofing Projects Visual Portfolio */}
       <ProjectsGallery onOpenConsultation={(projectTitle) => openConsultation(projectTitle)} />
+
+      {/* Trusted Material & Chemical Brand Logos */}
+      <section className="py-14 bg-white border-t border-[#E2DFD7]">
+        <div className="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-10 text-center">
+          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#B84B1D] block mb-2">
+            Authorized Brands &amp; Specifications
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-semibold text-[#171717] mb-8">
+            Trusted Partners We Work With
+          </h3>
+          <PartnerBrandLogos />
+        </div>
+      </section>
 
       {/* 10. Quality, Safety & Commitment */}
       <QualitySafetySection onOpenConsultation={() => openConsultation('Roof Waterproofing')} />
